@@ -1,0 +1,57 @@
+name: Publish holiday notice 2026
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-holiday-2026.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: site
+      - name: Prepare approved notice
+        shell: bash
+        run: |
+          cat > site/src/content/news/year-end-holidays-2026.md <<'NOTICE'
+          ---
+          title: 年末・年始休業のご案内（予定）
+          date: 2026-12-04
+          status: approved
+          ---
+
+          平素よりお引き立てを賜り、誠にありがとうございます。
+          弊社の年末年始の営業について、下記のとおりご案内申し上げます。
+
+          ## 休業期間（予定）
+
+          2026年12月26日（土）～2027年1月4日（月）
+
+          ## 年始営業開始日（予定）
+
+          2027年1月5日（火）
+
+          休業期間中はご不便をおかけいたしますが、何卒ご理解賜りますようお願い申し上げます。
+
+          本年も格別のお引き立てを賜り、誠にありがとうございました。
+          来年も変わらぬご愛顧のほど、よろしくお願い申し上げます。
+
+          株式会社飯田丸光部品
+          NOTICE
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: npm run publish -- "年末・年始休業のご案内（予定）を公開"
+        working-directory: site
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
