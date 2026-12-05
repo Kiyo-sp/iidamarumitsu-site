@@ -1,0 +1,26 @@
+---
+import PartsDetailActions from "../../../components/PartsDetailActions.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { COMPANY } from "../../../lib/site";
+---
+<BaseLayout title={`ビンテージパーツ｜${COMPANY.name}`} description="旧車・クラシックカー向けの部品探しをご案内します。">
+  <nav aria-label="パンくず">
+    <a class="parts-home-link" href="/">HPトップ</a>
+    <a href="/parts/">取扱部品・用品</a>
+  </nav>
+  <h1>ビンテージパーツ</h1>
+  <figure>
+    <img src="/site-media/v44/9d9db866d3c63c3f.webp" alt="整備工場に置かれたクラシックカー" />
+    <figcaption>旧車のイメージ</figcaption>
+  </figure>
+  <h2>旧車・クラシックカーの部品をお探しの方へ</h2>
+  <p>ブレーキ部品、ゴム・ブーツ類、冷却系部品など、車種や部品の情報からお取り寄せできるか確認します。</p>
+  <p>車種・年式・型式、部品名や品番を、分かる範囲でお知らせください。</p>
+  <PartsDetailActions />
+</BaseLayout>
+
+<style>
+  figure { margin: 16px 0; }
+  img { display: block; width: 100%; height: auto; border-radius: 8px; }
+  figcaption { margin-top: 4px; font-size: 0.875rem; color: var(--sub); }
+</style>

@@ -1,0 +1,19 @@
+<nav class="parts-detail-actions" aria-label="カテゴリ詳細のご案内">
+  <a class="parts-action-button parts-action-primary" href="/contact/">部品のお問い合わせ</a>
+  <a class="parts-action-button" href="/parts/">取扱部品・用品の一覧へ戻る</a>
+  <a class="parts-action-button parts-home-link" href="/">HPトップへ戻る</a>
+</nav>
+
+<style>
+  .parts-detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; padding: 0; }
+  @media (max-width: 560px) { .parts-detail-actions { flex-direction: column; } }
+</style>
+
+<style is:global>
+  a.parts-home-link { font-weight: 800; }
+  a.parts-action-button { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 8px 16px; border: 1px solid #172535; border-radius: 4px; background: #fff; color: #172535; font-weight: 700; font-size: .9375rem; line-height: 1.4; text-align: center; text-decoration: none; }
+  a.parts-action-button.parts-action-primary { background: #172535; color: #fff; }
+  a.parts-action-button.parts-home-link { font-weight: 800; }
+  a.parts-action-button:hover { box-shadow: 0 2px 6px #17253533; }
+  a.parts-action-button:focus-visible { outline: 2px solid #1a4b8e; outline-offset: 3px; }
+</style>
