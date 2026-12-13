@@ -1,4 +1,5 @@
 ---
+import PartsMenu from "../components/PartsMenu.astro";
 import SiteBrand from "../components/SiteBrand.astro";
 import { COMPANY } from "../lib/site";
 import FooterPartsNav from "../components/FooterPartsNav.astro";
@@ -27,7 +28,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   <GoogleAnalytics />
 </head>
-<body>
+<body><PartsMenu />
   <header class="site-header">
     <div class:list={["wide", "header-inner", { "header-menu-only": !showHeaderBrand }]}>
       {showHeaderBrand && <SiteBrand />}

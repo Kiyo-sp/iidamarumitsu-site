@@ -1,0 +1,9 @@
+<nav class="mb-menu" aria-label="部品検索とお問い合わせ">
+<a href="/" aria-current={Astro.url.pathname === "/" ? "page" : undefined}>トップ</a>
+<a href="/parts/" aria-current={Astro.url.pathname === "/parts/" ? "page" : undefined}>取扱部品</a>
+<a href="/search/" aria-current={Astro.url.pathname === "/search/" ? "page" : undefined}>車種・型式</a>
+<a href="/oe/" aria-current={Astro.url.pathname === "/oe/" ? "page" : undefined}>純正番号検索</a>
+<a href="/maker/" aria-current={Astro.url.pathname === "/maker/" ? "page" : undefined}>メーカー品番</a>
+<a href="/contact/" aria-current={Astro.url.pathname === "/contact/" ? "page" : undefined}>お問い合わせ</a>
+</nav>
+<style is:inline>.mb-menu.mb-menu{box-sizing:border-box;position:relative;z-index:4;width:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:0;padding:10px 12px;background:#122f2b;font:600 16px/1.4 system-ui,sans-serif}.mb-menu.mb-menu a{box-sizing:border-box;background:#ffffff19;color:white;text-decoration:none;border:0;border-radius:5px;padding:8px 16px;text-align:center;white-space:nowrap}.mb-menu.mb-menu a:hover,.mb-menu.mb-menu a:focus-visible,.mb-menu.mb-menu a[aria-current=page]{background:#ffdf90;color:#112b31}@media(max-width:840px){.mb-menu.mb-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(11px,3.1vw,15px);padding:6px;gap:4px}.mb-menu.mb-menu a{padding:9px 0}}@media(max-width:325px){.mb-menu.mb-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>

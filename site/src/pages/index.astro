@@ -1,4 +1,5 @@
 ---
+import PartsMenu from "../components/PartsMenu.astro";
 import home from "../components/v44/home.html?raw";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import { COMPANY } from "../lib/site";
@@ -30,9 +31,10 @@ const jsonLd = [{
     <link rel="stylesheet" href="/site-media/v44/layout.css" />
     {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
     <GoogleAnalytics />
+  <link rel="stylesheet" href="/finder/panel.css" />
   </head>
-  <body>
+  <body><PartsMenu />
     <Fragment set:html={home} />
     <script is:inline src="/site-media/v44/navigation.js" defer></script>
-  </body>
+  <script is:inline src="/finder/panel.js" defer></script></body>
 </html>
