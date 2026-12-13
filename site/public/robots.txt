@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://iidamarumitsu.jp/sitemap.xml
+
+Sitemap: https://iidamarumitsu.jp/products/sitemap.xml

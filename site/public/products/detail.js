@@ -1,0 +1,1 @@
+document.querySelector('#ask').onclick=()=>{try{sessionStorage.setItem('marumitsu-inquiry',JSON.stringify({time:Date.now(),values:{part:document.querySelector('h1').textContent,message:'適合と在庫の確認をお願いします。'}}))}catch{}}
