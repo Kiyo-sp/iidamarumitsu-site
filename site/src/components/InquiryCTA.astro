@@ -3,7 +3,7 @@
 import { COMPANY } from "../lib/site";
 const { safety = false, audience = "both" } = Astro.props;
 ---
-<aside class="cta">
+<aside class="cta" id="inquiry-cta">
   {safety && <p class="warn">ブレーキ・足回りなどの安全に関わる部品です。品番は必ず車検証の車台番号でご確認ください。</p>}
   <p class="cta-title">車検証の「車台番号」を伝えていただければ、品番をお調べします</p>
   <p class="cta-body">国産全メーカーの純正部品と主要な優良部品を取り扱っています。飯田エリアは本店と生田店の2拠点から、1日に複数回配送しています。</p>
