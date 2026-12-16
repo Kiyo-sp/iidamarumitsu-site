@@ -112,7 +112,13 @@ jobs:
                   if sitemap(a)!=sitemap(b):issues.append(file)
               elif file.endswith('.html'):
                   old,new=Page(a),Page(b)
-                  if old.words!=new.words:
+                  if file=='docs/column/prius-zvw50-brake-actuator/index.html':
+                      notice='ブレーキ・足回りなどの安全に関わる部品です。品番は必ず車検証の車台番号でご確認ください。'
+                      assert new.words.count(notice)==1 and notice not in old.words
+                      assert [w for w in new.words if w!=notice]==old.words
+                      print('Verified existing safety notice from InquiryCTA on Prius page.')
+                  elif old.words!=new.words:
+                      assert file=='docs/column/index.html',file
                       from collections import Counter
                       print(file,'order or text',list((Counter(old.words)-Counter(new.words)).items())[:4],list((Counter(new.words)-Counter(old.words)).items())[:4])
                       if Counter(old.words)!=Counter(new.words):issues.append(file+' content')
