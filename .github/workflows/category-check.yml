@@ -105,18 +105,20 @@ jobs:
               def handle_data(self,d):
                   if not self.ignore and d.strip():self.words.append(' '.join(d.split()))
           def sitemap(x):return sorted(tuple(e.text for e in entry) for entry in ET.fromstring(x))
+          issues=[]
           for file in changes:
               a,b=[git('show',r+':'+file) for r in (base,'HEAD')]
               if file=='docs/sitemap.xml':
-                  assert sitemap(a)==sitemap(b),file
+                  if sitemap(a)!=sitemap(b):issues.append(file)
               elif file.endswith('.html'):
                   old,new=Page(a),Page(b)
                   if old.words!=new.words:
                       from collections import Counter
                       print(file,'order or text',list((Counter(old.words)-Counter(new.words)).items())[:4],list((Counter(new.words)-Counter(old.words)).items())[:4])
-                      assert Counter(old.words)==Counter(new.words),file+' content'
+                      if Counter(old.words)!=Counter(new.words):issues.append(file+' content')
                   if sorted(old.refs)!=sorted(new.refs):print(file,'refs',list(set(old.refs)-set(new.refs))[:4],list(set(new.refs)-set(old.refs))[:4])
-                  assert sorted(old.refs)==sorted(new.refs),file+' links'
+                  if sorted(old.refs)!=sorted(new.refs):issues.append(file+' links')
               else:assert a==b,file
+          assert not issues,issues
           print('Baseline content, links and sitemap verified.')
           PY
