@@ -87,9 +87,32 @@ jobs:
           base='8d73d885facd6bff7770825e2f3eb58070f9d0d3'
           changes=git('diff','--name-only',base,'HEAD').decode().splitlines()
           print('Rebuilt baseline changes',len(changes))
+          from html.parser import HTMLParser
+          import xml.etree.ElementTree as ET
+          class Page(HTMLParser):
+              def __init__(self,source):
+                  super().__init__()
+                  self.ignore=False
+                  self.words=[]
+                  self.refs=[]
+                  self.feed(source.decode())
+              def handle_starttag(self,t,attrs):
+                  if t in ('script','style'): self.ignore=True
+                  for k,v in attrs:
+                      if k in ('src','href','action','alt','srcset'):self.refs.append((k,v or ''))
+              def handle_endtag(self,t):
+                  if t in ('script','style'): self.ignore=False
+              def handle_data(self,d):
+                  if not self.ignore and d.strip():self.words.append(' '.join(d.split()))
+          def sitemap(x):return sorted(tuple(e.text for e in entry) for entry in ET.fromstring(x))
           for file in changes:
               a,b=[git('show',r+':'+file) for r in (base,'HEAD')]
-              if a.replace(b'\r\n',b'\n').strip()==b.replace(b'\r\n',b'\n').strip():continue
-              i=next((i for i,(x,y) in enumerate(zip(a,b)) if x!=y),min(len(a),len(b)))
-              print(file,a[i:i+65].decode(errors='ignore'),b[i:i+65].decode(errors='ignore'))
+              if file=='docs/sitemap.xml':
+                  assert sitemap(a)==sitemap(b),file
+              elif file.endswith('.html'):
+                  old,new=Page(a),Page(b)
+                  assert old.words==new.words, file+' content'
+                  assert sorted(old.refs)==sorted(new.refs),file+' links'
+              else:assert a==b,file
+          print('Baseline content, links and sitemap verified.')
           PY
