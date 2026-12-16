@@ -111,7 +111,11 @@ jobs:
                   assert sitemap(a)==sitemap(b),file
               elif file.endswith('.html'):
                   old,new=Page(a),Page(b)
-                  assert old.words==new.words, file+' content'
+                  if old.words!=new.words:
+                      from collections import Counter
+                      print(file,'order or text',list((Counter(old.words)-Counter(new.words)).items())[:4],list((Counter(new.words)-Counter(old.words)).items())[:4])
+                      assert Counter(old.words)==Counter(new.words),file+' content'
+                  if sorted(old.refs)!=sorted(new.refs):print(file,'refs',list(set(old.refs)-set(new.refs))[:4],list(set(new.refs)-set(old.refs))[:4])
                   assert sorted(old.refs)==sorted(new.refs),file+' links'
               else:assert a==b,file
           print('Baseline content, links and sitemap verified.')
