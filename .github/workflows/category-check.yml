@@ -14,11 +14,11 @@ jobs:
       run:
         working-directory: site
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
@@ -63,7 +63,7 @@ jobs:
           cd ..
           git diff --stat "$base" HEAD | tail -15
           git diff --name-only "$base" HEAD > "$RUNNER_TEMP/changed"
-          cat "$RUNNER_TEMP/changed" >> "$GITHUB_STEP_SUMMARY"
+          git rev-parse HEAD > "$RUNNER_TEMP/first"
           git diff --exit-code "$candidate" HEAD -- "${targets[@]}"
           git diff --exit-code "$base" HEAD -- docs/products docs/oe docs/search docs/maker docs/CNAME
           grep -Fq '/finder/categories.js' docs/index.html
@@ -78,3 +78,18 @@ jobs:
           git diff --exit-code "$base" HEAD -- site docs/finder
           ! grep -Fq '/finder/categories.js' docs/index.html
           test "$(git rev-parse HEAD)" = "$(git --git-dir="$localrepo" rev-parse rehearsal)"
+          first=$(cat "$RUNNER_TEMP/first")
+          git diff --name-only HEAD "$first" >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code HEAD "$first" -- . ':!site/src/pages/index.astro' ':!site/public/finder/categories.css' ':!site/public/finder/categories.js' ':!docs/index.html' ':!docs/finder/categories.css' ':!docs/finder/categories.js'
+          python3 - <<'PY'
+          import subprocess as sp, re
+          def git(*args): return sp.check_output(['git', *args])
+          base='8d73d885facd6bff7770825e2f3eb58070f9d0d3'
+          changes=git('diff','--name-only',base,'HEAD').decode().splitlines()
+          print('Rebuilt baseline changes',len(changes))
+          for file in changes:
+              a,b=[git('show',r+':'+file) for r in (base,'HEAD')]
+              if a.replace(b'\r\n',b'\n').strip()==b.replace(b'\r\n',b'\n').strip():continue
+              i=next((i for i,(x,y) in enumerate(zip(a,b)) if x!=y),min(len(a),len(b)))
+              print(file,a[i:i+65].decode(errors='ignore'),b[i:i+65].decode(errors='ignore'))
+          PY
