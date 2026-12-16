@@ -17,6 +17,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -38,3 +39,42 @@ jobs:
           echo "Product pages: $count"
           test "$count" -eq 587
           git diff --exit-code -- ../docs
+      - name: Rehearse publish and rollback against local Git only
+        run: |
+          set -euo pipefail
+          cd ..
+          base=8d73d885facd6bff7770825e2f3eb58070f9d0d3
+          test "$(git rev-parse origin/main)" = "$base"
+          candidate=$(git rev-parse HEAD)
+          targets=(site/src/pages/index.astro site/public/finder/categories.js site/public/finder/categories.css)
+          git diff "$base" "$candidate" -- "${targets[@]}" > "$RUNNER_TEMP/change.patch"
+          git remote remove origin
+          git switch -c rehearsal "$base"
+          git config user.name Rehearsal
+          git config user.email rehearsal@example.invalid
+          localrepo="$RUNNER_TEMP/rehearsal.git"
+          git init --bare "$localrepo"
+          git remote add origin "$localrepo"
+          export GIT_ALLOW_PROTOCOL=file
+          git push -u origin rehearsal
+          git apply "$RUNNER_TEMP/change.patch"
+          cd site
+          npm run publish -- "Test category navigation"
+          cd ..
+          git diff --stat "$base" HEAD | tail -15
+          git diff --name-only "$base" HEAD > "$RUNNER_TEMP/changed"
+          cat "$RUNNER_TEMP/changed" >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code "$candidate" HEAD -- "${targets[@]}"
+          git diff --exit-code "$base" HEAD -- docs/products docs/oe docs/search docs/maker docs/CNAME
+          grep -Fq '/finder/categories.js' docs/index.html
+          test -s docs/finder/categories.css
+          test -s docs/finder/categories.js
+          test "$(git rev-parse HEAD)" = "$(git --git-dir="$localrepo" rev-parse rehearsal)"
+          git apply -R "$RUNNER_TEMP/change.patch"
+          cd site
+          npm run publish -- "Test rollback"
+          cd ..
+          git diff --stat "$base" HEAD | tail -15
+          git diff --exit-code "$base" HEAD -- site docs/finder
+          ! grep -Fq '/finder/categories.js' docs/index.html
+          test "$(git rev-parse HEAD)" = "$(git --git-dir="$localrepo" rev-parse rehearsal)"
