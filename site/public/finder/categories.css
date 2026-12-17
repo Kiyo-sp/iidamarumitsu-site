@@ -14,3 +14,6 @@
 .partCats .pcOld{display:inline-block;color:#145863;font:14px/1.6 system-ui;padding:6px 0}
 .partCats a:hover{text-decoration:underline}
 @media(max-width:700px){.partCats{padding:10px}.partCats .pcGrid{grid-template-columns:1fr 1fr;gap:6px}.partCats .pcGrid button{padding:10px 16px 10px 8px;font-size:15px}.partCats .pcGrid button:after{right:3px}.partCats .pcGrid small{display:none}.partCats .pcRows a{display:grid;grid-template-columns:1fr auto;gap:0 4px}.partCats .pcRows em{grid-column:2;grid-row:1/3}.partCats .pcTop input{width:100%}}
+
+#lookup .finder64 .partCats{margin:18px 0 0;max-width:none}
+#lookup .pcGrid small{margin-left:6px}

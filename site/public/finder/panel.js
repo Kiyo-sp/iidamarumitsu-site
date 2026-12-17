@@ -4,7 +4,7 @@ window.setupPanel=function(){
 const get=id=>document.getElementById(id);if(!get('make'))return;
 const opts=(id,values)=>{const s=get(id);s.length=1;values.forEach(v=>s.add(new Option(v,v)))};
 const lp=get('lookup').querySelector('.lp'),forms=['bycar','genuine','after'].map(get);
-const shell=document.createElement('div');shell.className='finder64';shell.innerHTML='<nav class="pick64" aria-label="部品の探し方"><a href="/parts/">取扱部品</a><button type="button" aria-controls="bycar" aria-pressed="true">車種・型式</button><button type="button" aria-controls="genuine" aria-pressed="false">純正番号検索</button><button type="button" aria-controls="after" aria-pressed="false">メーカー品番</button></nav>';
+const shell=document.createElement('div');shell.className='finder64';shell.innerHTML='<nav class="pick64" aria-label="部品の探し方"><button type="button" aria-controls="bycar" aria-pressed="true">車種・型式</button><button type="button" aria-controls="genuine" aria-pressed="false">純正番号検索</button><button type="button" aria-controls="after" aria-pressed="false">メーカー品番</button><a href="/parts/">取扱部品</a></nav>';
 lp.prepend(shell);forms.forEach(f=>shell.append(f));lp.querySelector('.twins').remove();
 const picks=shell.querySelectorAll('button[aria-controls]');
 function choose64(id){for(const f of forms)f.hidden=f.id!==id;for(const b of picks)b.setAttribute('aria-pressed',String(b.getAttribute('aria-controls')===id))}

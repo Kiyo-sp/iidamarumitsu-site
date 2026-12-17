@@ -14,7 +14,8 @@ function mount(){
  const box=document.createElement('section');
  box.className='partCats';
  box.innerHTML='<div class="pcTop"><strong>商品カテゴリーから探す</strong><input type="search" aria-label="カテゴリーを絞り込む" placeholder="部品名・メーカー名で絞り込み"></div><div class="pcGrid"></div><div class="pcRows"></div><a class="pcOld" href="/parts/vintage/">旧車のホイールシリンダーなどのご相談 →</a>';
- if(nav.matches('main'))nav.prepend(box);else nav.after(box);
+ const slot=document.getElementById('browse17') || nav.closest('.finder64');
+ if(slot)slot.append(box);else if(nav.matches('main'))nav.prepend(box);else nav.after(box);
  const grid=box.children[1],rows=box.children[2],input=box.querySelector('input');
  let active=-1;
  const buttons=groups.map(([name,sub],i)=>{
