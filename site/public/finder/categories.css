@@ -17,3 +17,10 @@
 
 #lookup .finder64 .partCats{margin:18px 0 0;max-width:none}
 #lookup .pcGrid small{margin-left:6px}
+
+#lookup .finder64 .searchHeading{margin:0 0 14px;font:700 24px/1.4 system-ui;color:#103352}
+#lookup #bycar h3{margin:0 0 6px;font:700 19px/1.45 system-ui;color:#103352}
+#categoryList{scroll-margin-top:76px}
+#categoryList:focus-visible{outline:3px solid #007465;outline-offset:2px}
+.pick64.pick64 .categoryJump{white-space:nowrap;letter-spacing:0}
+@media(max-width:420px){.pick64.pick64 .categoryJump{font-size:14px}}

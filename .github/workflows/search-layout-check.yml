@@ -68,7 +68,7 @@ jobs:
           git diff --exit-code "$base" HEAD -- docs/products docs/oe docs/search docs/maker docs/CNAME ':!docs/oe/index.html' ':!docs/search/index.html' ':!docs/maker/index.html'
           for page in search maker oe; do
             cmp "site/public/$page/index.html" "docs/$page/index.html"
-            grep -Fq '取扱部品</a></nav>' "docs/$page/index.html"
+            grep -Fq 'メーカー品番</a><button type="button" class="categoryJump" aria-controls="categoryList">カテゴリー検索</button></nav>' "docs/$page/index.html"
           done
           node --check docs/finder/panel.js
           for page in oe products/kd3818017 products/kd3818035; do
