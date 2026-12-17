@@ -87,15 +87,16 @@ jobs:
           cd ..
           git diff --stat "$base" HEAD | tail -15
           git diff --exit-code "$base" HEAD -- site docs/finder docs/products docs/oe
-          ! grep -Fq '/finder/categories.js' docs/index.html
+          grep -Fq '/finder/categories.js' docs/index.html
+          git diff --exit-code "$base" HEAD -- docs/search docs/maker
           test "$(git rev-parse HEAD)" = "$(git --git-dir="$localrepo" rev-parse rehearsal)"
           first=$(cat "$RUNNER_TEMP/first")
           git diff --name-only HEAD "$first" >> "$GITHUB_STEP_SUMMARY"
-          git diff --exit-code HEAD "$first" -- . ':!site/src/pages/index.astro' ':!site/public/finder/categories.css' ':!site/public/finder/categories.js' ':!docs/index.html' ':!docs/finder/categories.css' ':!docs/finder/categories.js' ':!site/public/oe/index.html' ':!site/public/products/kd3818017/index.html' ':!site/public/products/kd3818035/index.html' ':!docs/oe/index.html' ':!docs/products/kd3818017/index.html' ':!docs/products/kd3818035/index.html'
+          git diff --exit-code HEAD "$first" -- . ':!site/public/finder/panel.js' ':!docs/finder/panel.js' ':!site/public/finder/categories.js' ':!docs/finder/categories.js' ':!site/public/finder/categories.css' ':!docs/finder/categories.css' ':!site/public/search/index.html' ':!docs/search/index.html' ':!site/public/maker/index.html' ':!docs/maker/index.html' ':!site/public/oe/index.html' ':!docs/oe/index.html' ':!site/src/pages/index.astro' ':!docs/index.html'
           python3 - <<'PY'
           import subprocess as sp, re
           def git(*args): return sp.check_output(['git', *args])
-          base='8d73d885facd6bff7770825e2f3eb58070f9d0d3'
+          base='0a66f9614efc80eb076bb1ae2e29ca1995396065'
           changes=git('diff','--name-only',base,'HEAD').decode().splitlines()
           print('Rebuilt baseline changes',len(changes))
           from html.parser import HTMLParser
