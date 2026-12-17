@@ -1,0 +1,158 @@
+name: Prepare Iida custom parts release
+on:
+  push:
+    branches: [build/custom-1926f7c]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 1926f7cf2844653ee34133624642f73e57c6bddb
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build
+      - name: Verify category links and existing product count
+        run: |
+          set -eu
+          node --check dist/finder/categories.js
+          node --check dist/custom17/show.js
+          grep -Fq '飯田市で、もっと' dist/custom17/show.js
+          grep -Fq '/custom17/show.js' dist/index.html
+          for f in cars.webp parts.webp show.js; do cmp "public/custom17/$f" "dist/custom17/$f"; done
+          for asset in categories.js categories.css; do
+            test -s "dist/finder/$asset"
+            grep -Fq "/finder/$asset" dist/index.html
+          done
+          for page in products products/micro products/t501 products/kp331268 maker oe search contact parts/vintage; do
+            test -s "dist/$page/index.html"
+          done
+          count=$(find dist/products -mindepth 2 -maxdepth 2 -name index.html ! -path 'dist/products/micro/index.html' | wc -l)
+          echo "Product pages: $count"
+          test "$count" -eq 587
+          git diff --exit-code -- ../docs
+      - name: Rehearse publish and rollback against local Git only
+        run: |
+          set -euo pipefail
+          cd ..
+          base=ab025b759c20edcec449e4562643581a07147db0
+          test "$(git rev-parse origin/main)" = "$base"
+          candidate=$(git rev-parse HEAD)
+          targets=(site/public/custom17 site/src/pages/index.astro)
+          git diff --binary "$base" "$candidate" -- "${targets[@]}" > "$RUNNER_TEMP/change.patch"
+          git remote remove origin
+          git switch -c rehearsal "$base"
+          git config user.name "github-actions[bot]"
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          localrepo="$RUNNER_TEMP/rehearsal.git"
+          git init --bare "$localrepo"
+          git remote add origin "$localrepo"
+          export GIT_ALLOW_PROTOCOL=file
+          git push -u origin rehearsal
+          git apply "$RUNNER_TEMP/change.patch"
+          cd site
+          npm run publish -- "飯田市のカスタムパーツ案内を追加し、メーカー別に商品例と相談先を表示"
+          cd ..
+          git diff --stat "$base" HEAD | tail -15
+          git diff --name-only "$base" HEAD > "$RUNNER_TEMP/changed"
+          git rev-parse HEAD > "$RUNNER_TEMP/first"
+          git diff --exit-code "$candidate" HEAD -- "${targets[@]}"
+          git diff --exit-code "$base" HEAD -- docs/products docs/oe docs/search docs/maker docs/CNAME ':!docs/oe/index.html' ':!docs/search/index.html' ':!docs/maker/index.html'
+          for page in search maker oe; do
+            cmp "site/public/$page/index.html" "docs/$page/index.html"
+            grep -Fq 'メーカー品番</a><button type="button" class="categoryJump" aria-controls="categoryList">カテゴリー検索</button></nav>' "docs/$page/index.html"
+          done
+          node --check docs/finder/panel.js
+          for page in oe products/kd3818017 products/kd3818035; do
+            cmp "site/public/$page/index.html" "docs/$page/index.html"
+            grep -Fq '43512-B2130' "docs/$page/index.html"
+          done
+          grep -Fq '"43512B2130":["KD3818035","KD3818017"]' docs/oe/index.html
+          grep -Fq '2013年2月は切替月' docs/oe/index.html
+          grep -Fq '/finder/categories.js' docs/index.html
+          test -s docs/finder/categories.css
+          test -s docs/finder/categories.js
+          test "$(git rev-parse HEAD)" = "$(git --git-dir="$localrepo" rev-parse rehearsal)"
+          git apply -R "$RUNNER_TEMP/change.patch"
+          cd site
+          npm run publish -- "Test rollback"
+          cd ..
+          git diff --stat "$base" HEAD | tail -15
+          git diff --exit-code "$base" HEAD -- site docs/finder docs/products docs/oe
+          grep -Fq '/finder/categories.js' docs/index.html
+          git diff --exit-code "$base" HEAD -- docs/search docs/maker
+          test "$(git rev-parse HEAD)" = "$(git --git-dir="$localrepo" rev-parse rehearsal)"
+          first=$(cat "$RUNNER_TEMP/first")
+          git diff --name-only HEAD "$first" >> "$GITHUB_STEP_SUMMARY"
+          git diff --exit-code HEAD "$first" -- . ':!site/public/custom17' ':!docs/custom17' ':!site/src/pages/index.astro' ':!docs/index.html'
+          python3 - <<'PY'
+          import subprocess as sp, re
+          def git(*args): return sp.check_output(['git', *args])
+          base='ab025b759c20edcec449e4562643581a07147db0'
+          changes=git('diff','--name-only',base,'HEAD').decode().splitlines()
+          print('Rebuilt baseline changes',len(changes))
+          from html.parser import HTMLParser
+          import xml.etree.ElementTree as ET
+          class Page(HTMLParser):
+              def __init__(self,source):
+                  super().__init__()
+                  self.ignore=False
+                  self.words=[]
+                  self.refs=[]
+                  self.feed(source.decode())
+              def handle_starttag(self,t,attrs):
+                  if t in ('script','style'): self.ignore=True
+                  for k,v in attrs:
+                      if k in ('src','href','action','alt','srcset'):self.refs.append((k,v or ''))
+              def handle_endtag(self,t):
+                  if t in ('script','style'): self.ignore=False
+              def handle_data(self,d):
+                  if not self.ignore and d.strip():self.words.append(' '.join(d.split()))
+          def sitemap(x):return sorted(tuple(e.text for e in entry) for entry in ET.fromstring(x))
+          issues=[]
+          for file in changes:
+              a,b=[git('show',r+':'+file) for r in (base,'HEAD')]
+              if file=='docs/sitemap.xml':
+                  if sitemap(a)!=sitemap(b):issues.append(file)
+              elif file.endswith('.html'):
+                  old,new=Page(a),Page(b)
+                  if file=='docs/column/prius-zvw50-brake-actuator/index.html':
+                      notice='ブレーキ・足回りなどの安全に関わる部品です。品番は必ず車検証の車台番号でご確認ください。'
+                      assert new.words.count(notice)==1 and notice not in old.words
+                      assert [w for w in new.words if w!=notice]==old.words
+                      print('Verified existing safety notice from InquiryCTA on Prius page.')
+                  elif old.words!=new.words:
+                      assert file=='docs/column/index.html',file
+                      from collections import Counter
+                      print(file,'order or text',list((Counter(old.words)-Counter(new.words)).items())[:4],list((Counter(new.words)-Counter(old.words)).items())[:4])
+                      if Counter(old.words)!=Counter(new.words):issues.append(file+' content')
+                  if sorted(old.refs)!=sorted(new.refs):print(file,'refs',list(set(old.refs)-set(new.refs))[:4],list(set(new.refs)-set(old.refs))[:4])
+                  if sorted(old.refs)!=sorted(new.refs):issues.append(file+' links')
+              else:assert a==b,file
+          assert not issues,issues
+          print('Baseline content, links and sitemap verified.')
+          PY
+      - name: Save only the checked publish commit to a staging branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd ..
+          first=$(cat "$RUNNER_TEMP/first")
+          test "$(git rev-parse "$first^")" = "ab025b759c20edcec449e4562643581a07147db0"
+          git diff --exit-code "ab025b759c20edcec449e4562643581a07147db0" "$first" -- .github
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push "https://github.com/$GITHUB_REPOSITORY.git" "$first:refs/heads/release/custom-1926f7c"
+          echo "Release commit $first"
