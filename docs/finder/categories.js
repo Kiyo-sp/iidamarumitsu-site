@@ -1,13 +1,34 @@
 (()=>{
-const groups=[
-["ブレーキ","パッド・ローター・シュー",[["DIXCEL","パッド EC","/products/#EC"],["DIXCEL","パッド KP","/products/#KP"],["DIXCEL","ローター KD","/products/#KD"],["DIXCEL","セット KS","/products/#KS"],["MKカシヤマ","ブレーキシュー","",""]]],
-["足回り","車高調・サスペンション",[["RG","車高調（HS含む）","",""],["RG","アップサス","",""],["RG","ダウンサス","",""]]],
-["駆動・操舵","ドライブシャフト・ラック",[["TOKICO","ドライブシャフトブーツ","",""],["ミヤコ","ドライブシャフトブーツ","",""],["大野ゴム","ドライブシャフトブーツ","",""],["日立","ドライブシャフトブーツ","",""],["大野ゴム","ステアリングラックブーツ","","ラックエンドブーツ"]]],
-["フィルター","オイル・エアコン",[["MICRO","オイルフィルター","/products/micro/","オイルエレメント"],["MICRO","T501","/products/t501/"],["HAMP","オイルフィルター","","オイルエレメント"],["MICRO","エアコンフィルター","","クリーンフィルター"]]],
-["空調","ブロア・エバポレーター",[["NAP","ブロアモーター","",""],["INK","エバポレーター","",""],["INK","エキスパンションバルブ","",""]]],
-["消耗品","ベルト・ワイパー",[["スズキ純正","ベルト"],["SHIFT","ワイパー替えゴム","",""]]]
-];
-const normal=s=>s.normalize('NFKC').toUpperCase().replace(/[\s‐‑−ー–—-]/g,'');
+const groups=[["照明","バックランプ・室内灯",[["スフィアライト","バックランプ","/search/?light=back#q3=back","後退灯 LED SPHERELIGHT バックライト"],["スフィアライト","室内灯","/search/?light=room#q3=room","ルームランプ LED SPHERELIGHT ルームライト"]]],["ブレーキ","パッド・ローター・シュー",[["DIXCEL","パッド EC","/products/#EC","ブレーキパッド EC ディクセル"],["DIXCEL","パッド KP","/products/#KP","ブレーキパッド KP ディクセル"],["DIXCEL","ローター KD","/products/#KD","ディスクローター ブレーキローター KD ディクセル"],["DIXCEL","セット KS","/products/#KS","パッド ローター ブレーキパッド セット KS ディクセル"],["MKカシヤマ","ブレーキシュー","","ライニング ブレーキライニング MK樫山 エムケーカシヤマ"]]],["足回り","車高調・サスペンション",[["RG","車高調","","ストリートライド STREET RIDE レーシングギア RACING GEAR"],["RG","HS 車高調","","HS DAMPER ダンパー レーシングギア RACING GEAR"],["RG","アップサス","","アップスプリング レーシングギア RACING GEAR"],["RG","ダウンサス","","ダウンスプリング レーシングギア RACING GEAR"],["RG","リフトアップキット","","リフトアップ キット レーシングギア RACING GEAR"],["RG","調整式ラテラルロッド","","ラテラル ロッド レーシングギア RACING GEAR"]]],["駆動・操舵","ドライブシャフト・ラック",[["TOKICO","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ トキコ"],["ミヤコ","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ"],["大野ゴム","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ"],["日立","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ"],["大野ゴム","ステアリングラックブーツ","","ラックエンドブーツ ラックブーツ"]]],["フィルター","オイル・吸気・エアコン",[["MICRO","オイルフィルター","/products/micro/","オイルエレメント マイクロ"],["MICRO","T501","/products/t501/","マイクロ"],["HAMP","オイルフィルター","","オイルエレメント ハンプ"],["MICRO","エアコンフィルター","","クリーンフィルター SR 花粉 クリーンエアフィルター マイクロ"],["吸気用","エンジン用エアフィルター","","エアクリーナー エアエレメント エアクリーナーエレメント エアーフィルター 吸気フィルター"]]],["空調","ブロア・エバポレーター",[["NAP","ブロアモーター","","ブロワモーター ブロアファン ナップ"],["INK","エバポレーター","",""],["INK","エキスパンションバルブ","","エキパン"]]],["消耗品","ベルト・ワイパー",[["スズキ純正","ベルト","",""],["SHIFT","ワイパー替えゴム","","ワイパーゴム 替ゴム シフト"]]],["バッテリー","始動用・補機用",[["自動車用","バッテリー","","バッテリ 蓄電池 始動用 補機用 アイドリングストップ ISS AGM EFB"]]]];
+function normal(s){return s.normalize('NFKC').toUpperCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/パット/g,'パッド').replace(/フィルタ(?!ー)/g,'フィルター').replace(/[\s‐‑−ー–—・\-]/g,'')}
+function inquiryLink(a,part,light){
+ a.onclick=()=>{
+ const val=id=>document.getElementById(id)?.value?.trim()||''
+ const vehicle=[val('brand')||val('make'),val('model')||val('brand')||document.getElementById('brand')?val('q'):val('car')].filter(Boolean).join(' ')
+ const model=val('model')||val('code')
+ if(light){
+ const p=new URL(a.href),hash=new URLSearchParams(p.hash.slice(1))
+ hash.set('q0',val('brand')||val('make'));hash.set('q1',document.getElementById('brand')?val('q'):val('car'));hash.set('q2',model);p.hash=hash.toString();a.href=p.href;return
+ }
+ const values={vehicle,model,part,message:'適合・在庫を確認したいです。'}
+ try{sessionStorage.setItem('marumitsu-inquiry',JSON.stringify({values,time:Date.now()}))}catch{}
+ }
+}
+const guides={"バックランプ":["後退時に白く光るランプです。ヘッドライトがLEDでも、後退灯の形状は別に確認します。","現在の球の刻印、交換式か純正LEDか、必要な個数","室内灯"],"室内灯":["前席・中央・荷室など、交換したい場所を選びます。車種別セットでも装備によって使う箇所が変わります。","交換したい場所、純正LEDの有無、グレード","バックランプ"],"パッド EC":["街乗りや車検時の交換を想定した国産車向けのパッドです。ブレーキの効きやホイールの汚れが気になる方もご相談ください。","交換する前輪・後輪の別と、今お使いのパッド品番","パッド KP"],"パッド KP":["軽自動車向けの交換用パッドです。ローターも交換する場合はセットの設定を確認します。","交換位置、年式、ターボの有無","セット KS"],"ローター KD":["軽自動車向けのディスクローターです。パッドが当たる円盤部分を交換するときの候補です。","交換位置と現品番号。整備工場で確認済みなら外径や形状も","セット KS"],"セット KS":["軽自動車用のKPパッドとKDローターを組み合わせた商品です。両方の品番が車に合うか確認します。","パッドとローターそれぞれの番号、交換位置、年式","ローター KD"],"ブレーキシュー":["ドラムブレーキの内側で使う部品です。同じ車でも取り付け位置によって形状が違う場合があります。","前輪・後輪の別、現品の刻印と形状、必要な本数。枝番だけで左右を決めずにご相談ください","パッド EC"],"車高調":["車高を調整したい方向けです。キット一式をお探しの場合と、装着済みの製品の補修では確認する内容が変わります。","希望の車高、駆動方式、装着中の製品名と末尾までの品番","HS 車高調"],"HS 車高調":["RGのHS DAMPERシリーズです。装着中のキットに合わせて探す場合は、製品ラベルをご確認ください。","現品の品番、駆動方式、前後のどちらを交換するか","ダウンサス"],"アップサス":["ばねを交換して車高を上げたい方向けです。現在の足回りや常時積んでいる荷物も選定の参考になります。","希望の上げ幅、駆動方式、現在の足回りの変更点","リフトアップキット"],"ダウンサス":["ばねを交換して車高を下げたい方向けです。車高を後から調整したい場合は車高調もご覧ください。","希望の下げ幅、型式、エンジン、駆動方式","車高調"],"リフトアップキット":["車高を上げるためのキットです。取り付け後に高さを調整できない製品もあります。","希望の上げ幅、調整機能の要否、現在の足回り","アップサス"],"調整式ラテラルロッド":["車軸の左右方向の位置を調整するための部品です。車高変更に合わせて検討する際は、変更内容もご相談ください。","型式、駆動方式、車高の変更量、現品番号","アップサス"],"ドライブシャフトブーツ":["駆動軸の継ぎ目を覆うゴム部品です。タイヤに近い外側と、車体中央に近い内側で使い分けます。","前後・左右・内外、分割式の希望、グリスやバンドが必要か","ステアリングラックブーツ"],"ステアリングラックブーツ":["ハンドル操作を車輪へ伝える機構の蛇腹状のカバーです。見積書に「ラックブーツ」と書かれている場合はこちらです。","左右、必要な個数、現品や見積書に記載された番号","ドライブシャフトブーツ"],"MICRO オイルフィルター":["エンジンオイルの汚れを取り除く部品です。オイルエレメントと呼ばれることもあります。","エンジン型式、現在のフィルター品番または純正番号","HAMP オイルフィルター"],"T501":["箱や現品にMICRO T501と記載がある方は、詳細ページで寸法や販売形態をご覧いただけます。","現在の品番と必要個数。別メーカーからの変更なら元の番号も","MICRO オイルフィルター"],"HAMP オイルフィルター":["Hondaの交換部品ブランド、HAMPのエンジンオイル用フィルターです。","車名、型式、純正番号または現品のHAMP品番","MICRO オイルフィルター"],"エアコンフィルター":["車内に入る空気をろ過するフィルターです。エンジン吸気用のエアフィルターとは取り付け場所が異なります。","車名、年式、装着中の品番、脱臭機能の希望","ブロアモーター"],"ブロアモーター":["車内に風を送るモーターです。風が出ないときは、風量を変えたときの様子もお知らせください。","現品番号、電圧、コネクターの形状、ファン付きかどうか","エアコンフィルター"],"エバポレーター":["カーエアコンで空気を冷やす熱交換器です。前後にエアコンがある車は交換場所をご確認ください。","前席用・後席用の別、純正番号、整備工場の見積書にある名称","エキスパンションバルブ"],"エキスパンションバルブ":["エアコンの冷媒の流れを調整する部品で、エキパンとも呼ばれます。","純正番号、取り付け位置、同時交換を予定している部品","エバポレーター"],"ベルト":["ベルトの種類を確認してからお探しします。見積書にある名称や、分かる範囲で印字をお知らせください。","使用箇所、エンジン型式、ベルトの印字、必要本数","オイルフィルター"],"ワイパー替えゴム":["今のブレードを使い、ゴムだけを交換したい方向けです。長さが同じでも幅や断面形状が異なる場合があります。","運転席・助手席・リアの別、長さ、現在のブレードが純正か社外か","エアコンフィルター"],"エンジン用エアフィルター":["エンジンが取り込む空気の汚れを取り除く部品です。車内の空気をきれいにするフィルターは「エアコンフィルター」からご相談ください。","車名・型式・年式、エンジン型式、今お使いの品番","エアコンフィルター"],"バッテリー":["始動用・補機用バッテリーのご相談を承ります。駆動用バッテリーはこの項目の対象外です。","車名・型式・年式、現在のバッテリーの表示、アイドリングストップの有無",""]};
+function appendGuide(rows,a,brand,title,input,show){
+ const [body,check,rel]=guides[brand+' '+title]||guides[title]
+ const d=document.createElement('details'),s=document.createElement('summary'),p=document.createElement('p'),c=document.createElement('p')
+ d.className='help06';d.style.cssText='border-left:3px solid #168578;background:#fff;padding:0 14px;margin:0 0 12px;line-height:1.75;font-size:15px;color:#15334c;overflow-wrap:anywhere'
+ s.textContent='選び方・お問い合わせの前に';s.setAttribute('aria-label',brand+' '+title+'の選び方・お問い合わせの前に');s.style.cssText='cursor:pointer;font-size:14px;font-weight:700;color:#00675d;min-height:44px;padding:10px 0'
+ p.textContent=body;p.style.margin='0 0 8px'
+ const label=document.createElement('strong');label.textContent='分かる範囲でお知らせください';label.style.color='#115e59';c.textContent=check;c.style.cssText='margin:2px 0 0;padding-bottom:12px'
+ d.append(s,p,label,c)
+ if(rel&&!['ベルト','ワイパー替えゴム','ブレーキシュー'].includes(title)){
+ const b=document.createElement('button');b.type='button';b.textContent='関連商品　'+rel+' →';b.style.cssText='display:inline-block;padding:9px 12px;margin:0 0 14px;background:#e5f4f2;border:1px solid #b5dcd6;color:#075955;font-size:14px;border-radius:7px;white-space:normal;max-width:100%;height:auto;cursor:pointer'
+ b.onclick=()=>{input.value=rel;input.dispatchEvent(new Event('input',{bubbles:false}));input.focus();input.select();input.scrollIntoView({block:'center'})};d.append(b)
+ }
+ rows.append(a,d)
+}
 function mount(){
  const nav=document.querySelector('.pick64')||document.querySelector('main');
  if(!nav||document.querySelector('.partCats'))return;
@@ -23,7 +44,7 @@ function mount(){
    box.focus({preventScroll:true});
    box.scrollIntoView({block:'start',behavior:'instant'});
  };
- box.innerHTML='<div class="pcTop"><strong>商品カテゴリーから探す</strong><input type="search" aria-label="カテゴリーを絞り込む" placeholder="部品名・メーカー名で絞り込み"></div><div class="pcGrid"></div><div class="pcRows"></div><a class="pcOld" href="/parts/vintage/">旧車のホイールシリンダーなどのご相談 →</a>';
+ box.innerHTML='<div class="pcTop"><strong>商品カテゴリーから探す</strong><input type="search" aria-label="カテゴリーを絞り込む" placeholder="例　RG 車高調、後退灯"></div><div class="pcGrid"></div><div class="pcRows"></div><a class="pcOld" href="/parts/vintage/">旧車のホイールシリンダーなどのご相談 →</a>';
  const slot=document.getElementById('browse17') || nav.closest('.finder64');
  if(slot)slot.append(box);else if(nav.matches('main'))nav.prepend(box);else nav.after(box);
  const grid=box.children[1],rows=box.children[2],input=box.querySelector('input');
@@ -36,21 +57,22 @@ function mount(){
  rows.setAttribute('aria-live','polite');
  function show(){
  rows.replaceChildren();
- const q=normal(input.value);
+ const terms=input.value.trim().split(/[\s　]+/).map(normal).filter(Boolean),q=terms.length;
  groups.forEach(([name,sub,items],i)=>{
  buttons[i].setAttribute('aria-expanded',String(active===i));
  if(!q&&i!==active)return;
  for(const [brand,title,url,alias=''] of items){
- if(q&&![name,brand,title,alias,brand+title].some(v=>normal(v).includes(q)))continue;
+ if(q&&!terms.every(word=>[name,brand,title,alias,brand+title].some(v=>normal(v).includes(word))))continue;
  const a=document.createElement('a');a.href=url||'/contact/';
- a.innerHTML='<b>'+brand+'</b><span>'+title+'</span><em>'+(url?'見る':'相談')+' →</em>';
- if(!url)a.onclick=()=>{try{sessionStorage.setItem('marumitsu-inquiry',JSON.stringify({values:{part:brand+' '+title,message:'適合・在庫を確認したいです。'},time:Date.now()}))}catch{}};
- rows.append(a);
+ a.innerHTML='<b>'+brand+'</b><span>'+title+'</span><em>'+(url&&!url.includes('?light=')?'見る':'相談')+' →</em>';
+ if(!url||url.includes("?light="))inquiryLink(a,brand+" "+title,!!url);
+ appendGuide(rows,a,brand,title,input,show);
  }
  });
- if(q&&!rows.children.length)rows.innerHTML='<a href="/contact/">見つからない部品を相談する →</a>';
+ if(q&&!rows.children.length){const a=document.createElement('a');a.href='/contact/';a.textContent='「'+input.value.trim().slice(0,60)+'」を相談する →';inquiryLink(a,input.value.trim().slice(0,100),false);rows.append(a)}
  }
  input.oninput=()=>{active=-1;show()};input.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};show();
 }
 mount();window.addEventListener('hashchange',()=>requestAnimationFrame(mount));
 })();
+
