@@ -11,6 +11,9 @@ export const GET: APIRoute = async ({ site }) => {
     { loc: "/business/", lastmod: undefined },
     { loc: "/news/", lastmod: undefined },
     { loc: "/privacy/", lastmod: undefined },
+    // 固定ページのみ。商品一覧と各品番は /products/sitemap.xml で管理。
+    ...["/search/","/oe/","/maker/","/parts/","/parts/genuine/","/parts/repair/","/parts/electrical/","/parts/recycled/","/parts/chemical/","/company/","/contact/","/parts/vintage/"]
+      .map((loc) => ({ loc, lastmod: undefined })),
     ...entries.map((e) => ({ loc: `/column/${e.id}/`, lastmod: (e.data.updatedAt ?? e.data.publishedAt).toISOString().slice(0, 10) })),
     ...news.map((e) => ({ loc: `/news/${e.id}/`, lastmod: e.data.date.toISOString().slice(0, 10) })),
   ];

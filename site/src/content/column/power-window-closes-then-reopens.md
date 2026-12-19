@@ -5,6 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-12-16
+updatedAt: 2026-12-19
 part:
   name: パワーウィンドー
   safety: false
@@ -35,6 +36,7 @@ figure.comic { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:
   <li><strong>ウィンドーレギュレーター</strong>は、ドアの中でガラスを上下させる部品です。ガラスの取り付け位置がずれたり、昇降装置の動きが悪くなったりすると、ガラスがスムーズに上がらなくなることがあります。</li>
 </ul>
 <p>何も挟まっていないのに繰り返し戻る場合は、整備工場でガラスの通り道と昇降装置を点検してもらいましょう。交換する部品が分かったら、車検証の型式・車台番号と、分かれば純正品番をお知らせください。</p>
-<p><a href="/contact/">部品の適合・在庫を問い合わせる</a></p>
+<p><a href="/search/#window-parts">ガラスラン・ウィンドーレギュレーターを選んで相談する</a></p>
+<p><a href="/contact/">部品名が分からない場合のお問い合わせ</a></p>
 <p><a href="https://www.honda.co.jp/ownersmanual/pdf/auto/n-box/30TTA6301_web.pdf#page=161">参考資料｜Honda N-BOX取扱説明書「パワーウィンドーの開閉」</a></p>
 <h2>関連記事</h2><p><a href="/column/prius-zvw50-brake-actuator/">プリウス（ZVW50）のブレーキ部品、交換するのに診断機がいるの？</a></p>

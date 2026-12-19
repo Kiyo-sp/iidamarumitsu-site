@@ -1,0 +1,16 @@
+article.partResult{display:flex;flex-direction:column;min-width:0;gap:0;margin:0;padding:20px;background:#fff;border:1px solid #cddedb;border-radius:14px;color:#142e40;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere;box-shadow:0 2px 4px #15373105}
+.partResult .resultTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.partResult .resultNumber{color:#006b60;font-size:21px;line-height:1.35;margin:0;font-weight:750;letter-spacing:.01em}
+.partResult .resultSide{float:none;border-radius:5px;background:#e7f3ef;color:#215947;font-size:14px;font-weight:600;padding:3px 9px}
+.partResult .resultKind{margin:3px 0 0;color:#486271;font-size:14px}
+.partResult .resultCar{border-top:1px solid #e2ece9;padding-top:12px;margin:12px 0 8px;font-size:17px;line-height:1.5}
+.partResult .resultInfo{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:0}
+.partResult .resultInfo dt{color:#526771}.partResult .resultInfo dd{margin:0;font-variant-numeric:tabular-nums}
+.partResult .resultNote{color:#814700;font-size:14px;font-weight:600;margin:8px 0 0}
+.partResult .resultActions{margin-top:auto;display:grid;grid-template-columns:1fr 1.22fr;gap:10px;padding-top:16px}
+.partResult .resultActions>*{font:700 15px/1.45 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:9px 6px;margin:0;min-height:46px;text-decoration:none;border-radius:8px;border:1px solid #155449;background:#fff;color:#134b40;cursor:pointer}
+.partResult .resultActions button{background:#134b40;color:#fff}
+.partResult .resultActions a:hover{background:#ecf6f2}.partResult .resultActions button:hover{background:#086655}
+.partResult .resultActions>*:focus-visible{outline:3px solid #d6981a;outline-offset:2px}
+#cards .partResult{margin:12px 0}
+@media(max-width:520px){article.partResult{padding:15px}.partResult .resultActions{grid-template-columns:1fr;gap:8px}.partResult .resultNumber{font-size:19px}}

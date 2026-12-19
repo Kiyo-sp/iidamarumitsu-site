@@ -3,7 +3,7 @@ import home from "../components/v44/home.html?raw";
 import GoogleAnalytics from "../components/GoogleAnalytics.astro";
 import { COMPANY } from "../lib/site";
 const title = "株式会社飯田丸光部品｜長野県飯田市の自動車部品・工具卸売";
-const description = "長野県飯田市の自動車部品・工具卸売。飯田本店と生田店の2拠点から、純正部品や優良部品をご案内します。";
+const description = "長野県飯田市の飯田丸光部品です。車種・型式、純正番号、メーカー品番からブレーキ部品やオイルフィルターを検索できます。飯田本店と松川町の生田店で部品の適合・在庫のご相談を承ります。";
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const jsonLd = [{
   "@context": "https://schema.org", "@type": "AutoPartsStore", name: COMPANY.name, url: COMPANY.url + "/",
@@ -35,6 +35,6 @@ const jsonLd = [{
   <body><nav class="mb-menu" aria-label="部品検索とお問い合わせ"><a href="#lookup">部品を探す ↓</a><a href="/parts/">取扱部品</a><a href="/contact/">お問い合わせ</a></nav>
     <Fragment set:html={home} />
     <script is:inline src="/site-media/v44/navigation.js" defer></script>
-  <script is:inline src="/finder/panel.js?v=20261218cat7" defer></script><link is:inline rel="stylesheet" href="/finder/categories.css?v=20261218cat7"><script is:inline defer src="/finder/categories.js?v=20261218cat7"></script><script is:inline defer src="/custom17/show.js"></script></body>
+  <script is:inline src="/finder/panel.js?v=20261218cat7" defer></script><link is:inline rel="stylesheet" href="/finder/categories.css?v=20261218cat7"><script is:inline defer src="/finder/categories.js?v=20261219cat8"></script><script is:inline defer src="/custom17/show.js"></script></body>
 </html>
 
