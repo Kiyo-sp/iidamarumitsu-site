@@ -4,24 +4,25 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { COMPANY, isPublic } from "../../lib/site";
 
 const entries = (await getCollection("column", (entry) => isPublic(entry.data.status)))
-  .sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime());
+  .sort((a, b) => (b.data.updatedAt ?? b.data.publishedAt).getTime() - (a.data.updatedAt ?? a.data.publishedAt).getTime() || b.data.publishedAt.getTime() - a.data.publishedAt.getTime() || a.id.localeCompare(b.id));
 const searchText = ({ data }: typeof entries[number]) => {
   const excluded = new Set(data.excludedPartNumbers?.map(({ number }) => number));
   const partNumbers = data.facts?.partNumbers.filter(({ number }) => !excluded.has(number)) ?? [];
   return [
-    data.title, data.description, data.vehicle?.maker, data.vehicle?.name,
+    data.title, data.searchAliases, data.description, data.vehicle?.maker, data.vehicle?.name,
     data.vehicle?.model, data.part?.name, ...partNumbers.map(({ number }) => number),
   ].filter(Boolean).join(" ");
 };
 ---
 <BaseLayout title={`部品コラム｜${COMPANY.shortName}`} description="車種別の部品選びや、部品の名前・仕組みを紹介します。">
   <h1>部品コラム</h1>
+  <p>見積書の部品名や車の型式で探せます。呼び方に迷ったら、連載「<a href="/column/engine-air-filter-and-cabin-filter/">丸光さん、これ何の部品？</a>」もご覧ください。</p>
   <div id="column-search" hidden>
     <label for="column-query">コラム検索</label>
     <input id="column-query" type="search" placeholder="車種・型式・部品名・品番" />
   </div>
   <section aria-labelledby="column-list-heading">
-    <h2 id="column-list-heading">新着コラム</h2>
+    <h2 id="column-list-heading">新着・更新コラム</h2>
     <p id="column-search-status" role="status" hidden></p>
     <ul class="list">
       {entries.map((entry) => (
@@ -47,7 +48,7 @@ const searchText = ({ data }: typeof entries[number]) => {
       item.hidden = !terms.every((term) => text.includes(term));
       if (!item.hidden) count++;
     }
-    heading.textContent = terms.length ? "検索結果" : "新着コラム";
+    heading.textContent = terms.length ? "検索結果" : "新着・更新コラム";
     status.hidden = !terms.length;
     status.textContent = count ? `${count}件` : "該当するコラムがありません。";
   };
@@ -59,5 +60,5 @@ const searchText = ({ data }: typeof entries[number]) => {
   label { display: block; margin-bottom: 4px; font-weight: 700; }
   input { width: min(100%, 24rem); padding: 8px 12px; border: 1px solid var(--sub); border-radius: 6px; font: inherit; }
   .list { padding-left: 1.2em; }
-  .list li { margin: 6px 0; }
+  .list li { margin: 10px 0; line-height: 1.65; }
 </style>

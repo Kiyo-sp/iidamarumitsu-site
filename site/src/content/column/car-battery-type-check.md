@@ -5,6 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-12-10
+updatedAt: 2026-12-21
 part:
   name: カーバッテリー
   safety: false
@@ -35,3 +36,5 @@ part:
 - [電気・電装系部品｜カーバッテリーの取扱い](/parts/electrical/)
 
 参考資料：[GSユアサ バッテリーの型式と選び方](https://gyb.gs-yuasa.com/knowledge/car-basic/)、[GSユアサ よくある質問](https://gyb.gs-yuasa.com/faq/)
+
+あわせて読む　[セルモーターとスターター、オルタネーターとISGの違い](/column/starter-alternator-isg/)

@@ -67,7 +67,7 @@ facts:
 excludedPartNumbers:
   - number: TN638M
     reason: 販売明細ではこの品番が実際に使われた車両を特定できず、LA600Sへの適合を確認できていないため。
-updatedAt: 2026-11-12
+updatedAt: 2026-12-21
 photos:
   - src: ../../assets/photos/daihatsu-tanto-la600s-front-brake-pad-1.jpg
     alt: トキコ TN760Mのブレーキパッドとパッケージ。適合は車台番号からご確認ください。
@@ -113,7 +113,7 @@ editorialReferences: >-
 
 - 型式
 - 車台番号
-- 初度登録年月
+- 初度検査年月
 
 今使っている部品の品番が分かれば、そちらも参考になります。
 

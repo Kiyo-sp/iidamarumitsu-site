@@ -5,6 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-11-25
+updatedAt: 2026-12-21
 part:
   name: ホイールシリンダー
   safety: true
@@ -27,4 +28,4 @@ part:
 - ホイールシリンダー本体
 - カップキット
 
-[取扱部品を見る](/#parts)
+[旧車のブレーキ部品の探し方を見る](/parts/vintage/)

@@ -113,7 +113,8 @@ else if(route==='contact'){window.location.replace('/contact/');return;}
 else app.innerHTML=home();
 app.innerHTML=app.innerHTML.replace(/href="#contact(?:\/[^"]*)?"/g,'href="/contact/"');
 const companyCard=route==='group'&&category?document.querySelector('#company-'+CSS.escape(category)):null;
-if(companyCard)companyCard.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+const target=route==='stores'?app.querySelector('.company-locations'):companyCard;
+if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',()=>{render();app.querySelector('h1')?.focus({preventScroll:true});});
 render();

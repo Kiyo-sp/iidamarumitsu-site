@@ -36,7 +36,7 @@ const jsonLd = [
   },
 ];
 ---
-<BaseLayout title={`${d.title}｜${COMPANY.shortName}`} description={d.description} jsonLd={jsonLd} noindex={d.status !== "approved"}>
+<BaseLayout title={`${d.seoTitle ?? d.title}｜${COMPANY.shortName}`} description={d.description} jsonLd={jsonLd} noindex={d.status !== "approved"}>
   <p class="crumb"><a href="/">HPトップ</a> › <a href="/column/">部品コラム</a></p>
   {d.status !== "approved" && <p class="draft">下書き（未承認）のプレビューです</p>}
   {d.reviewPending?.length > 0 && <aside class="review-pending">

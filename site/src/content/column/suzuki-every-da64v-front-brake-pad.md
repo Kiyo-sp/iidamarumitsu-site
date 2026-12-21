@@ -44,7 +44,7 @@ photos:
     alt: TOKICO TN742Mのフロントブレーキパッドと箱。エブリイ DA64Vへの適合は車台番号からご確認ください。
   - src: ../../assets/photos/suzuki-every-da64v-front-brake-pad-2.jpg
     alt: TN742Mのパッド表面と刻印の拡大。
-updatedAt: 2026-11-12
+updatedAt: 2026-12-21
 editorialReferences: >-
   [Astemo公式ブレーキパッドカタログ・スズキ編](https://www.aftermarket.astemo.com/japan/ja/automotive/assets/docs/BRF_ASTEMO_BRAKE_PAD_2024_CATALOG_JA.pdf#page=119)、[曙ブレーキ公式・スズキ車種適用表](https://www.akebono-brake.com/product_technology/aftermarket/docs/pf09_suzuki.pdf)
 ---
@@ -55,7 +55,7 @@ editorialReferences: >-
 
 エブリイには複数の型式があります。メーカーの適合表でも、型式ごとに適合を確認しましょう。商品名に「エブリイ用」とあっても、自分の車の型式が対象に入っているかまで確認しましょう。
 
-車検証の「型式」と、車両を特定する「車台番号」が手元にあると照会がスムーズです。初度登録年月や、今付いている部品の品番が分かれば、そちらも参考になります。
+車検証の「型式」と、車両を特定する「車台番号」が手元にあると照会がスムーズです。初度検査年月や、今付いている部品の品番が分かれば、そちらも参考になります。
 
 ## 「純正の見積もりが高い…」ほかの選択肢は？
 
@@ -83,7 +83,7 @@ editorialReferences: >-
 
 - 型式
 - 車台番号
-- 初度登録年月
+- 初度検査年月
 
 現在使用している部品や、見積書の品番が分かれば、そちらもお伝えください。
 
@@ -110,3 +110,5 @@ editorialReferences: >-
 「自分の車に合うかな？」と迷ったら、車検証をお手元にご相談ください。
 
 エブリイのブレーキ関連商品は[丸光のメルカリShops内で検索できます](https://mercari-shops.com/search?shop_ids=2JN44BXf6XfXYJMbBeU7yr&in_shop=true&keyword=DA64V+%E3%83%96%E3%83%AC%E3%83%BC%E3%82%AD&in_stock=true)。検索結果には別の型式や種類の商品が含まれる場合があります。ご購入前に商品ページの適合条件を確認し、迷ったときは車検証をお手元にご相談ください。
+
+[車検証のどこを見る？ 型式・純正番号・メーカー品番からの探し方](/column/oe-maker-number-and-model/)

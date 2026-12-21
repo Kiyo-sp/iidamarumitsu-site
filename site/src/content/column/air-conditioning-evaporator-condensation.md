@@ -5,6 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-11-25
+updatedAt: 2026-12-21
 part:
   name: エバポレーター
   safety: false
@@ -27,4 +28,4 @@ part:
 - エバポレーター
 - エキスパンションバルブ
 
-[取扱部品を見る](/#parts)
+[エバポレーターなどの部品を相談する](/contact/)

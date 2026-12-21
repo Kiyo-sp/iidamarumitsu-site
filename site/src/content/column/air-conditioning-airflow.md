@@ -5,6 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-11-25
+updatedAt: 2026-12-21
 part:
   name: ブロアモーター
   safety: false
@@ -27,4 +28,6 @@ part:
 - ブロアモーター
 - ブロアレジスター・制御部品
 
-[取扱部品を見る](/#parts)
+[エアコンの風が出ないときの部品を相談する](/contact/)
+
+あわせて読む　[エンジン用と車内用のフィルターの違い](/column/engine-air-filter-and-cabin-filter/)

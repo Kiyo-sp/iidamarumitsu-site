@@ -5,6 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-11-25
+updatedAt: 2026-12-21
 part:
   name: オイルエレメント
   safety: false
@@ -26,4 +27,4 @@ part:
 
 - オイルエレメント
 
-[取扱部品を見る](/#parts)
+[MICRO オイルフィルターの品番一覧を見る](/products/micro/)

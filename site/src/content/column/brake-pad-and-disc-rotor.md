@@ -5,7 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-11-25
-updatedAt: 2026-12-13
+updatedAt: 2026-12-21
 part:
   name: ブレーキパッド
   safety: true
@@ -37,3 +37,4 @@ part:
 - [ロアアームとロワーアームの違いは？ブーツ・ボールジョイントの見分け方](/column/lower-arm-part-names/)
 - [タイロッドエンドとエンドブーツは何が違う？](/column/tie-rod-end-and-boot/)
 - [ドライブシャフトブーツの「右外側（アウター）」はどこ？](/column/drive-shaft-outer-boot/)
+- [DIXCELのKP・EC・KD・KSの違いと見積もりの読み方](/column/dixcel-kp-ec-kd-ks/)

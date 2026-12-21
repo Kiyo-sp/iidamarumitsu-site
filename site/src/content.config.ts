@@ -14,6 +14,8 @@ const column = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/column" }),
   schema: ({ image }) => z.object({
     title: z.string(),
+    seoTitle: z.string().optional(),
+    searchAliases: z.string().optional(),
     description: z.string(),
     kind: z.enum(["vehicle-part", "part-guide", "business"]),
     audience: z.enum(["individual", "business", "both"]),

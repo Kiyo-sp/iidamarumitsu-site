@@ -5,6 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-11-25
+updatedAt: 2026-12-21
 part:
   name: フォグランプ
   safety: false
@@ -27,4 +28,6 @@ part:
 - フォグランプ用バルブ
 - フォグランプユニット
 
-[取扱部品を見る](/#parts)
+[照明器具・交換用バルブの取扱いを見る](/parts/electrical/)
+
+あわせて読む　[ウインカーの位置と呼び名を確認する](/column/turn-signal-side-mirror-fender/)

@@ -5,7 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-12-16
-updatedAt: 2026-12-19
+updatedAt: 2026-12-21
 part:
   name: パワーウィンドー
   safety: false
@@ -20,6 +20,7 @@ figure.comic { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:
 @media (max-width:540px) { figure.comic { grid-template-columns:minmax(0,1fr); } }
 </style>
 <p>クルマの困った？ 第2回</p>
+<aside style="border-left:4px solid #a56a16;background:#fff7e6;padding:12px 16px;margin:16px 0"><strong>手や指を挟んで試さないでください。</strong><br>ここで紹介するN-BOXの運転席の窓には、閉まり切る直前にはさみ込みを検知しない範囲があります。窓を操作する前に、同乗者の手や顔が窓から離れていることを確認してください。</aside>
 <figure class="comic" aria-label="窓を閉めようとしたときの3コマ漫画">
   <div class="comic-panel comic-half"><img src="/column-media/power-window-closes-then-reopens/panel-1.webp" width="768" height="1024" alt="スイッチを操作すると運転席の窓が上がる"></div>
   <div class="comic-panel comic-half comic-second"><img src="/column-media/power-window-closes-then-reopens/panel-2.webp" width="768" height="1024" alt="窓が閉まりきらず、運転手が「閉まんねぇなー」とこぼす"></div>
@@ -29,7 +30,7 @@ figure.comic { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:
 <blockquote>「運転席の窓、オートで閉めると上まで行きそうなのに、また少し下がるんです」</blockquote>
 <p>駐車して窓を閉めようとしたら、閉まりかけたところでガラスが戻ってしまう。何も挟まっていないように見えるのに、どうして窓が戻るのでしょうか。</p>
 <h2>閉まりかけて下がるのは、なぜ？</h2>
-<p>N-BOX（JF3）のパワーウィンドーには、自動で閉める途中で障害物を検知すると、ガラスを下げる「はさみ込み防止機能」があります。ガラスの動きが引っかかって閉まるときの抵抗が大きくなった場合も、この機能が働いて窓が戻ることがあります。</p>
+<p>ここで取り上げるのは、N-BOX（JF3）の運転席の窓をオートで閉める場面です。自動開閉機能付きのパワーウィンドーには、自動で閉める途中で障害物を検知すると、ガラスを下げる「はさみ込み防止機能」があります。ガラスの動きが引っかかって閉まるときの抵抗が大きくなった場合も、この機能が働いて窓が戻ることがあります。</p>
 <h2>どこが悪い？ 点検するのはガラスの通り道と昇降装置</h2>
 <ul>
   <li><strong>ガラスラン</strong>は、窓枠に沿ってガラスを案内するゴム部品です。汚れや変形でガラスが引っかかると、閉まるときの抵抗が増えることがあります。</li>

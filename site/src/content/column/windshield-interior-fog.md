@@ -5,6 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-11-25
+updatedAt: 2026-12-21
 part:
   name: エアコンフィルター
   safety: false
@@ -27,4 +28,6 @@ part:
 - エアコンフィルター
 - ワイパー替えゴム
 
-[取扱部品を見る](/#parts)
+[エアコンフィルターやワイパーの取扱いを見る](/products/)
+
+あわせて読む　[エアコンの風が出ないときに確認すること](/column/air-conditioning-airflow/)
