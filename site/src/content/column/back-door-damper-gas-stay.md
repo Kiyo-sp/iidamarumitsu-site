@@ -7,6 +7,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-12-21
+updatedAt: 2026-12-22
 part:
   name: "バックドアダンパー"
   safety: true
@@ -30,7 +31,7 @@ part:
 
 「バックドア」「テールゲート」は、ここでは荷室のドアを指します。「ステー」とだけ書かれていると、車のどの部分を支えるものかまでは分かりません。見積書の「ステー」の前に付く言葉が、部品屋にはありがたいんです。
 
-## 丸光から、もうひとつ。「上だけですか？　ドアごとですか？」
+<h2 id="丸光からもうひとつ上だけですかドアごとですか">丸光部品から、もうひとつ。「上だけですか？　ドアごとですか？」</h2>
 
 たとえば、日産セレナのデュアルバックドア。後ろのドア全体を開けることも、上側のハーフバックドアだけを開けることもできます。
 
@@ -47,5 +48,3 @@ part:
 ここに車検証の型式と車台番号があれば、さらに詳しくお調べできます。棒の取付部分も見積書に載っていたら、その行も一緒にお知らせください。どこまで含めて手配するかを確認します。
 
 [荷室のドアを支える部品について、丸光部品に問い合わせる](/contact/)
-
-<nav aria-label="丸光さん、これ何の部品？" class="diagram-cta"><p class="diagram-cta-title">丸光さん、これ何の部品？</p><ol style="margin:6px 0 0;padding-left:1.6em;line-height:2"><li><a href="/column/engine-air-filter-and-cabin-filter/">「エアクリ」はどっちの空気？</a></li><li><span aria-current="page">バックドアを支える棒（この記事）</span></li><li><a href="/column/turn-signal-side-mirror-fender/">ウインカーの呼び名</a></li><li><a href="/column/starter-alternator-isg/">セルモーターと発電機</a></li></ol></nav>

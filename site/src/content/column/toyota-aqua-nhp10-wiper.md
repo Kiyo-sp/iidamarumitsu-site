@@ -125,7 +125,7 @@ photos:
     alt: 撮影用サンプルを用いたブレード本体と替えゴムの形状比較。アクアへの適合や相互の取付可否を示すものではありません。
   - src: ../../assets/photos/toyota-aqua-nhp10-wiper-3.jpg
     alt: 撮影用サンプルを用いたブレード本体と替えゴムの形状比較。アクアへの適合や相互の取付可否を示すものではありません。
-updatedAt: 2026-12-19
+updatedAt: 2026-12-22
 editorialReferences: >-
   [NWB公式・替えゴムの選び方](https://www.nwb.co.jp/pdf/how_to_choose_wipers.pdf)
 ---
@@ -171,3 +171,5 @@ editorialReferences: >-
 #### Q. 替えゴムとブレード、どちらがお得ですか？
 
 本体の状態と見積もりの差で変わります。ゴムだけで十分か、本体も一緒に新しくするか、価格と交換範囲を合わせてご案内します。
+
+あわせて読む　[ワイパーのゴム・ブレード・アームの違いと、交換後の替えゴムの選び方](/column/wiper-rubber-blade-arm/)

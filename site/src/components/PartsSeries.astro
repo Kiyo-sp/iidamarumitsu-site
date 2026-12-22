@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+const { current } = Astro.props;
+const episodes = [
+  ["engine-air-filter-and-cabin-filter", "「エアクリ」はどっちの空気？"],
+  ["back-door-damper-gas-stay", "バックドアを支える棒"],
+  ["turn-signal-side-mirror-fender", "ウインカーの呼び名"],
+  ["starter-alternator-isg", "セルモーターと発電機"],
+  ["blower-motor-with-or-without-fan", "ブロアモーターとファン"],
+  ["tie-rod-end-and-boot", "タイロッドエンドのブーツとカバー"],
+  ["brake-shoe-lining-set", "シューとライニングの数え方"],
+  ["wiper-rubber-blade-arm", "ワイパーのゴム・ブレード・アーム"],
+] as const;
+const inSeries = episodes.some(([slug]) => slug === current);
+const published = new Set(inSeries
+  ? (await getCollection("column", (entry) => entry.data.status === "approved")).map((entry) => entry.id)
+  : []);
+---
+{inSeries && (
+  <nav aria-label="丸光さん、これ何の部品？" class="diagram-cta">
+    <p class="diagram-cta-title">丸光さん、これ何の部品？</p>
+    <ol style="margin:6px 0 0;padding-left:1.6em;line-height:2">
+      {episodes.map(([slug, label], index) => published.has(slug) && (
+        <li value={index + 1}>
+          {slug === current ? <span aria-current="page">{label}（この記事）</span>
+            : <a href={"/column/" + slug + "/"}>{label}</a>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

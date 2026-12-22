@@ -7,6 +7,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-12-21
+updatedAt: 2026-12-22
 part:
   name: "ウインカー"
   safety: true
@@ -27,7 +28,7 @@ part:
 
 ところが、N-BOXの取扱説明書で「方向指示器」と検索すると、運転席のレバーを操作する説明も出てきます。探しているのが車の外のランプなら、「前面」「側面」「後面」まで付けてみてください。
 
-## 丸光から、もうひとつ。「ミラーですか？　フェンダーですか？」
+<h2 id="丸光からもうひとつミラーですかフェンダーですか">丸光部品から、もうひとつ。「ミラーですか？　フェンダーですか？」</h2>
 
 日産ルークスの取扱説明書（2026年11月版）で、ハイウェイスター以外の車の外観図を開くと、横のウインカーに「フェンダータイプ」と「ミラータイプ」が出てきます。
 
@@ -46,5 +47,3 @@ part:
 [丸光部品にウインカーの見積もりを相談する](/contact/)ときは、こんなふうにお知らせください。点かない、点滅がおかしいときは、先に整備工場で原因を確認してもらいましょう。
 
 あわせて読む　[フォグランプとヘッドライトは照らし方がどう違う？](/column/fog-lamp-and-headlight/)
-
-<nav aria-label="丸光さん、これ何の部品？" class="diagram-cta"><p class="diagram-cta-title">丸光さん、これ何の部品？</p><ol style="margin:6px 0 0;padding-left:1.6em;line-height:2"><li><a href="/column/engine-air-filter-and-cabin-filter/">「エアクリ」はどっちの空気？</a></li><li><a href="/column/back-door-damper-gas-stay/">バックドアを支える棒</a></li><li><span aria-current="page">ウインカーの呼び名（この記事）</span></li><li><a href="/column/starter-alternator-isg/">セルモーターと発電機</a></li></ol></nav>

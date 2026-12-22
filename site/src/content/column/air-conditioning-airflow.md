@@ -5,7 +5,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-11-25
-updatedAt: 2026-12-21
+updatedAt: 2026-12-22
 part:
   name: ブロアモーター
   safety: false
@@ -27,6 +27,8 @@ part:
 
 - ブロアモーター
 - ブロアレジスター・制御部品
+
+[ブロアモーターの見積書にファンも含まれるかを確認する](/column/blower-motor-with-or-without-fan/)
 
 [エアコンの風が出ないときの部品を相談する](/contact/)
 

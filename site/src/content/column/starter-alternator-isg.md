@@ -7,6 +7,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-12-21
+updatedAt: 2026-12-22
 part:
   name: "スターター・オルタネーター"
   safety: true
@@ -32,7 +33,7 @@ ISGの正式な英語名は Integrated Starter Generator。真ん中に、さっ
 
 この仕様では、車が減速するときに電気をつくり、アイドリングストップのあとにはエンジンを再びかける働きもします。一つの部品に、発電する役目とかけ直す役目があるんです。
 
-## 丸光から、もうひとつ。「発電機の前に、何か書いてありますか？」
+<h2 id="丸光からもうひとつ発電機の前に何か書いてありますか">丸光部品から、もうひとつ。「発電機の前に、何か書いてありますか？」</h2>
 
 たとえば見積書に「モーター機能付発電機」とあったら、ぜひ「モーター機能付」のところも読んでください。「発電機」とだけ伝えると、せっかくの手がかりが一つ消えてしまいます。
 
@@ -45,7 +46,5 @@ ISGの正式な英語名は Integrated Starter Generator。真ん中に、さっ
 [リビルト部品とは？ 丸光部品の取扱いを見る](/parts/recycled/)
 
 [見積書の部品名で、スターターや発電機について問い合わせる](/contact/)
-
-<nav aria-label="丸光さん、これ何の部品？" class="diagram-cta"><p class="diagram-cta-title">丸光さん、これ何の部品？</p><ol style="margin:6px 0 0;padding-left:1.6em;line-height:2"><li><a href="/column/engine-air-filter-and-cabin-filter/">「エアクリ」はどっちの空気？</a></li><li><a href="/column/back-door-damper-gas-stay/">バックドアを支える棒</a></li><li><a href="/column/turn-signal-side-mirror-fender/">ウインカーの呼び名</a></li><li><span aria-current="page">セルモーターと発電機（この記事）</span></li></ol></nav>
 
 あわせて読む　[バッテリーの型式とL・Rの見分け方](/column/car-battery-type-check/)

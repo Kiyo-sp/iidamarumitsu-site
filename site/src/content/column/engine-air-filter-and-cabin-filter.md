@@ -7,7 +7,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-11-25
-updatedAt: 2026-12-21
+updatedAt: 2026-12-22
 part:
   name: "エアエレメント・エアコンフィルター"
   safety: false
@@ -26,7 +26,7 @@ part:
 
 上はエンジン用、下は車内用です。最初の「エアクリ」まで読むと、まったく一緒なんですよね。
 
-## 丸光から、もうひとつ。「どっちの空気ですか？」
+<h2 id="丸光からもうひとつどっちの空気ですか">丸光部品から、もうひとつ。「どっちの空気ですか？」</h2>
 
 お電話で「エアクリを一つ」と伺ったら、私たちが確かめたいのはここです。
 
@@ -58,5 +58,3 @@ part:
 エンジン用をお探しの方も、「エアクリ」としか書かれていない方も、[丸光部品にフィルターの種類を相談する](/contact/)からどうぞ。車種と型式に、見積書にある部品名をそのまま添えていただければ、どちらの部品かを確認するところからお手伝いします。
 
 あわせて読む　[エアコンの風が出ないときと、風は出るのに冷えないときの違い](/column/air-conditioning-airflow/)
-
-<nav aria-label="丸光さん、これ何の部品？" class="diagram-cta"><p class="diagram-cta-title">丸光さん、これ何の部品？</p><ol style="margin:6px 0 0;padding-left:1.6em;line-height:2"><li><span aria-current="page">「エアクリ」はどっちの空気？（この記事）</span></li><li><a href="/column/back-door-damper-gas-stay/">バックドアを支える棒</a></li><li><a href="/column/turn-signal-side-mirror-fender/">ウインカーの呼び名</a></li><li><a href="/column/starter-alternator-isg/">セルモーターと発電機</a></li></ol></nav>
