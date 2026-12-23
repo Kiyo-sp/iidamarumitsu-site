@@ -29,6 +29,61 @@ function appendGuide(rows,a,brand,title,input,show){
  }
  rows.append(a,d)
 }
+// 商品候補とは別に、公開コラムの説明を案内する。入力語はブラウザー内だけで照合する。
+const topics={
+ '照明':['turn-signal-side-mirror-fender','fog-lamp-and-headlight','headlight-d4s-d4r'],
+ 'ブレーキ':['brake-shoe-lining-set','brake-pad-and-disc-rotor','dixcel-kp-ec-kd-ks'],
+ '足回り':['upper-mount-order-check','lower-arm-part-names','honda-nbox-jf1-stabilizer-link'],
+ '駆動・操舵':['tie-rod-end-and-boot','drive-shaft-outer-boot'],
+ 'フィルター':['engine-air-filter-and-cabin-filter','oil-filter-pleats'],
+ '空調':['blower-motor-with-or-without-fan','air-conditioning-evaporator-condensation','air-conditioning-expansion-valve'],
+ '消耗品':['wiper-rubber-blade-arm','toyota-aqua-nhp10-wiper','suzuki-wagonr-mh23s-belt'],
+ 'バッテリー':['car-battery-type-check','starter-alternator-isg'],
+ '窓まわり':['power-window-closes-then-reopens']
+};
+let indexRequest;
+function loadReadings(){
+ if(!indexRequest){
+   indexRequest=fetch('/finder/columns.json',{referrerPolicy:'no-referrer'}).then(r=>{
+     if(!r.ok)throw Error(r.status);
+     return r.json();
+   }).then(items=>items.filter(item=>/^[a-z0-9-]+$/.test(item.id)).map(item=>({...item,key:normal(item.text),heading:normal(item.title)})))
+   .catch(()=>{indexRequest=null;return []});
+ }
+ return indexRequest;
+}
+function readingPanel(box){
+ const panel=document.createElement('div');panel.className='pcReadings';panel.setAttribute('role','region');
+ panel.hidden=true;
+ panel.setAttribute('aria-label','関連コラム');
+ panel.setAttribute('aria-live','polite');
+ panel.style.cssText='background:white;border-left:4px solid #08776d;padding:12px 14px;margin:12px 0;overflow-wrap:anywhere';
+ box.querySelector('.pcRows').after(panel);
+ let revision=0;
+ return async (terms,group)=>{
+   const current=++revision;
+   panel.hidden=true;
+   panel.replaceChildren();
+   if(!group&&!terms.some(t=>t.length>=2))return;
+   const items=await loadReadings();
+   if(current!==revision||!box.isConnected)return;
+   const matches=group?(topics[group]||[]).map(id=>items.find(x=>x.id===id)).filter(Boolean):
+     items.filter(x=>terms.every(term=>x.key.includes(term))).sort((a,b)=>Number(terms.every(t=>b.heading.includes(t)))-Number(terms.every(t=>a.heading.includes(t))));
+   if(!matches.length)return;
+   const label=document.createElement('strong');
+   label.textContent='関連コラムで部品の違いを読む';
+   label.style.cssText='font:700 15px/1.6 system-ui;color:#14334e';
+   panel.append(label);
+   for(const item of matches.slice(0,3)){
+     const link=document.createElement('a');
+     link.textContent=item.title;
+     link.href='/column/'+item.id+'/';
+     link.style.cssText='display:flex;align-items:center;min-height:44px;padding:8px 0;white-space:normal;text-align:left;font:15px/1.6 system-ui;color:#00655b;text-decoration:underline;text-underline-offset:3px';
+     panel.append(link);
+   }
+   panel.hidden=false;
+ };
+}
 function mount(){
  const nav=document.querySelector('.pick64')||document.querySelector('main');
  if(!nav||document.querySelector('.partCats'))return;
@@ -44,9 +99,10 @@ function mount(){
    box.focus({preventScroll:true});
    box.scrollIntoView({block:'start',behavior:'instant'});
  };
- box.innerHTML='<div class="pcTop"><strong>商品カテゴリーから探す</strong><input type="search" aria-label="カテゴリーを絞り込む" placeholder="例　RG 車高調、後退灯"></div><div class="pcGrid"></div><div class="pcRows"></div><a class="pcOld" href="/parts/vintage/">旧車のホイールシリンダーなどのご相談 →</a>';
+ box.innerHTML='<div class="pcTop"><strong>商品カテゴリーから探す</strong><input type="search" aria-label="カテゴリーを絞り込む" placeholder="例　RG 車高調、ファン付き"></div><div class="pcGrid"></div><div class="pcRows"></div><a class="pcOld" href="/parts/vintage/">旧車のホイールシリンダーなどのご相談 →</a>';
  const slot=document.getElementById('browse17') || nav.closest('.finder64');
  if(slot)slot.append(box);else if(nav.matches('main'))nav.prepend(box);else nav.after(box);
+ const renderReadings=readingPanel(box);
  const grid=box.children[1],rows=box.children[2],input=box.querySelector('input');
  let active=-1;
  const buttons=groups.map(([name,sub],i)=>{
@@ -58,6 +114,7 @@ function mount(){
  function show(){
  rows.replaceChildren();
  const terms=input.value.trim().split(/[\s　]+/).map(normal).filter(Boolean),q=terms.length;
+ renderReadings(terms,active<0?'':groups[active][0]);
  groups.forEach(([name,sub,items],i)=>{
  buttons[i].setAttribute('aria-expanded',String(active===i));
  if(!q&&i!==active)return;

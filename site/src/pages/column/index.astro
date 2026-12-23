@@ -1,18 +1,9 @@
 ---
-import { getCollection } from "astro:content";
+import { columnIndex } from "../../lib/column-index";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { COMPANY, isPublic } from "../../lib/site";
+import { COMPANY } from "../../lib/site";
 
-const entries = (await getCollection("column", (entry) => isPublic(entry.data.status)))
-  .sort((a, b) => (b.data.updatedAt ?? b.data.publishedAt).getTime() - (a.data.updatedAt ?? a.data.publishedAt).getTime() || b.data.publishedAt.getTime() - a.data.publishedAt.getTime() || a.id.localeCompare(b.id));
-const searchText = ({ data }: typeof entries[number]) => {
-  const excluded = new Set(data.excludedPartNumbers?.map(({ number }) => number));
-  const partNumbers = data.facts?.partNumbers.filter(({ number }) => !excluded.has(number)) ?? [];
-  return [
-    data.title, data.searchAliases, data.description, data.vehicle?.maker, data.vehicle?.name,
-    data.vehicle?.model, data.part?.name, ...partNumbers.map(({ number }) => number),
-  ].filter(Boolean).join(" ");
-};
+const entries = await columnIndex();
 ---
 <BaseLayout title={`部品コラム｜${COMPANY.shortName}`} description="車種別の部品選びや、部品の名前・仕組みを紹介します。">
   <h1>部品コラム</h1>
@@ -26,7 +17,7 @@ const searchText = ({ data }: typeof entries[number]) => {
     <p id="column-search-status" role="status" hidden></p>
     <ul class="list">
       {entries.map((entry) => (
-        <li data-column-search={searchText(entry)}><a href={`/column/${entry.id}/`}>{entry.data.title}</a></li>
+        <li data-column-search={entry.text}><a href={`/column/${entry.id}/`}>{entry.title}</a></li>
       ))}
     </ul>
   </section>
