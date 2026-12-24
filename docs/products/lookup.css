@@ -1,0 +1,27 @@
+#numberLookup{background:#103c35;color:white;padding:clamp(14px,3vw,28px);scroll-margin-top:12px}
+#numberLookup [hidden]{display:none}
+#numberLookup h2{margin:0;font-size:21px;line-height:1.45}
+#numberLookup p{font-size:15px;line-height:1.6;margin:8px 0 14px;color:#ecf8f1}
+#numberLookup #numStatus{margin-bottom:0}
+#numberLookup button,.numForm input{font:inherit;min-height:44px;border-radius:8px}
+#numberLookup button{padding:7px 12px;background:#1c5146;color:white;cursor:pointer;border:1px solid #8ab6ae;font-size:14px;font-weight:bold}
+#numberLookup button:hover,#numberLookup button[aria-pressed=true]{background:#ffdd92;color:#15342f;border-color:#ffdd92}
+#numberLookup :focus-visible{outline:3px solid #ffd05a;outline-offset:2px}
+.numForm,.filters,.quickNav,.partLinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numForm label{font-weight:bold}
+.numForm input{padding:10px 12px;min-width:0;flex:1 1 180px;background:white;color:#12392f;border:1px solid #ced9d6}
+.filters{margin-top:14px}
+#numHits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:8px}
+#numHits:not(:empty){margin-top:12px}
+#numHits a{background:white;color:#105244;line-height:1.5;padding:12px 14px;border-radius:8px;text-decoration:none}
+#numHits a:hover b{text-decoration:underline}
+#numHits b:after{content:" →";float:right}
+#numHits span{display:block;color:#37554f;font-size:14px}
+#numberLookup #numMore{margin-top:14px}
+#numEmpty a{color:#ffdd92}
+.quickNav a,.partLinks a{display:flex;align-items:center;min-height:44px;background:white;border:1px solid #cbddd6;padding:6px 12px;font-weight:600;border-radius:8px}
+.numberList{background:#fff;border-radius:10px;margin:10px 0;padding:0 14px}
+.numberList summary{padding:12px 0;color:#11594c}
+.partLinks{padding:0 0 15px}
+.partLinks a:hover,.quickNav a:hover{background:#d9f1e6}
+@media(max-width:490px){.numForm label{width:100%}.numForm input{flex-basis:120px}#numberLookup button{padding:6px 9px}.filters{gap:6px}.quickNav a,.partLinks a{font-size:14px}}
