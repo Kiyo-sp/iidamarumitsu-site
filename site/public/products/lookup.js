@@ -2,10 +2,10 @@
  const byId=id=>document.getElementById(id);
  const box=byId('numberLookup'),input=byId('partKey'),buttons=[...box.querySelectorAll('.filters button')],hits=byId('numHits'),more=byId('numMore');
  const normalize=s=>s.normalize('NFKC').toUpperCase().replace(/[\s‐‑‒–—―−ー-]/g,'');
- const types={KP:'ブレーキパッド',EC:'ブレーキパッド',KD:'ディスクローター',KS:'パッド・ローターセット',SR:'エアコンフィルター',RG:'ダウンサス',SHIFT:'ワイパー替えゴム',MICRO:'オイルフィルター',MT:'ミッションオイルフィルター'};
+ const types={'スフィアライト':'照明・関連部品',KP:'ブレーキパッド',EC:'ブレーキパッド',KD:'ディスクローター',KS:'パッド・ローターセット',SR:'エアコンフィルター',RG:'ダウンサス',SHIFT:'ワイパー替えゴム',MICRO:'オイルフィルター',MT:'ミッションオイルフィルター'};
  const items=[...document.querySelectorAll('main .partLinks a,main ul.grid li > a')].map(a=>{
    const code=a.textContent.trim(),family=a.dataset.family||code.slice(0,2);
-   return {code,key:normalize(code),brand:a.dataset.family?(family==='MT'?'MICRO':family):'DIXCEL',type:types[family],url:a.pathname};
+   return {code,key:normalize(code),brand:a.dataset.family?(family==='MT'?'MICRO':family):'DIXCEL',type:types[family],url:a.pathname+a.hash,jan:a.dataset.jan};
  });
  let selected=0,shown=0,found=[];
  function append(){
@@ -25,10 +25,10 @@
    hits.replaceChildren();shown=0;more.hidden=true;byId('numEmpty').hidden=true;
    const status=byId('numStatus');
    if(!q&&!selected){status.textContent='掲載中の'+items.length+'品番から検索できます。';return}
-   found=items.filter(x=>(!selected||x.brand===buttons[selected].textContent)&&x.key.includes(q));
-   const rank=x=>x.key===q?0:x.key.startsWith(q)?1:2;
+   found=items.filter(x=>(!selected||x.brand===buttons[selected].textContent)&&(x.key.includes(q)||x.jan===q));
+   const rank=x=>x.key===q||x.jan===q?0:x.key.startsWith(q)?1:2;
    found.sort((a,b)=>rank(a)-rank(b)||a.code.localeCompare(b.code,'en',{numeric:true}));
-   status.textContent=found.length+'件'+(found.length?'　品番を選び、詳細ページで適合条件をご確認ください。':'');
+   status.textContent=found.length+'件'+(found.length?'　品番を選び、商品情報をご確認ください。':'');
    byId('numEmpty').hidden=!!found.length;append();
  }
  input.addEventListener('input',update);
