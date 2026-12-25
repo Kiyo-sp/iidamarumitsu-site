@@ -10,15 +10,26 @@ const episodes = [
   ["tie-rod-end-and-boot", "タイロッドエンドのブーツとカバー"],
   ["brake-shoe-lining-set", "シューとライニングの数え方"],
   ["wiper-rubber-blade-arm", "ワイパーのゴム・ブレード・アーム"],
+  ["oil-filter-element-order", "オイルエレメントと空き箱の品番"],
+  ["drive-shaft-outer-boot", "ドライブシャフトブーツの右外側とバンドの数"],
+  ["tail-lamp-stop-lamp", "テールランプとストップランプ"],
+  ["spark-plug-ignition-coil", "点火プラグとイグニッションコイルの数"],
 ] as const;
+const index = episodes.findIndex(([slug]) => slug === current);
+const previous = episodes[index - 1];
+const next = episodes[index + 1];
 const inSeries = episodes.some(([slug]) => slug === current);
 const published = new Set(inSeries
   ? (await getCollection("column", (entry) => entry.data.status === "approved")).map((entry) => entry.id)
   : []);
 ---
 {inSeries && (
-  <nav aria-label="丸光さん、これ何の部品？" class="diagram-cta">
+  <nav aria-label="丸光さん、これ何の部品？" class="diagram-cta" style="display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere;font-size:15px">
     <p class="diagram-cta-title">丸光さん、これ何の部品？</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 18px;margin:10px 0">
+      {previous && published.has(previous[0]) && <a rel="prev" href={"/column/" + previous[0] + "/"}>← 前の回（第{index}回）</a>}
+      {next && published.has(next[0]) && <a rel="next" href={"/column/" + next[0] + "/"}>次の回（第{index + 2}回）→</a>}
+    </div>
     <ol style="margin:6px 0 0;padding-left:1.6em;line-height:2">
       {episodes.map(([slug, label], index) => published.has(slug) && (
         <li value={index + 1}>

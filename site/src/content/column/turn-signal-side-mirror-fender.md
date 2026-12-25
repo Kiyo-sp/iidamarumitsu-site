@@ -7,7 +7,7 @@ kind: part-guide
 audience: both
 status: approved
 publishedAt: 2026-12-21
-updatedAt: 2026-12-22
+updatedAt: 2026-12-25
 part:
   name: "ウインカー"
   safety: true
@@ -47,3 +47,5 @@ part:
 [丸光部品にウインカーの見積もりを相談する](/contact/)ときは、こんなふうにお知らせください。点かない、点滅がおかしいときは、先に整備工場で原因を確認してもらいましょう。
 
 あわせて読む　[フォグランプとヘッドライトは照らし方がどう違う？](/column/fog-lamp-and-headlight/)
+
+[後ろの赤いランプが片方つかないときは、テールランプ？ ストップランプ？](/column/tail-lamp-stop-lamp/)

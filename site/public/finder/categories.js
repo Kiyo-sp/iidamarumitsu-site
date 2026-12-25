@@ -87,11 +87,11 @@ function appendGuide(rows,a,brand,title,input,show){
 }
 // 商品候補とは別に、公開コラムの説明を案内する。入力語はブラウザー内だけで照合する。
 const topics={
- '照明':['turn-signal-side-mirror-fender','fog-lamp-and-headlight','headlight-d4s-d4r'],
+ '照明':['turn-signal-side-mirror-fender','fog-lamp-and-headlight','headlight-d4s-d4r','tail-lamp-stop-lamp'],
  'ブレーキ':['brake-shoe-lining-set','brake-pad-and-disc-rotor','dixcel-kp-ec-kd-ks'],
  '足回り':['upper-mount-order-check','lower-arm-part-names','honda-nbox-jf1-stabilizer-link'],
  '駆動・操舵':['tie-rod-end-and-boot','drive-shaft-outer-boot'],
- 'フィルター':['engine-air-filter-and-cabin-filter','oil-filter-pleats'],
+ 'フィルター':['engine-air-filter-and-cabin-filter','oil-filter-pleats','oil-filter-element-order'],
  '空調':['blower-motor-with-or-without-fan','air-conditioning-evaporator-condensation','air-conditioning-expansion-valve'],
  '消耗品':['wiper-rubber-blade-arm','toyota-aqua-nhp10-wiper','suzuki-wagonr-mh23s-belt'],
  'バッテリー':['car-battery-type-check','starter-alternator-isg'],
@@ -130,7 +130,7 @@ function readingPanel(box){
    label.textContent='関連コラムで部品の違いを読む';
    label.style.cssText='font:700 15px/1.6 system-ui;color:#14334e';
    panel.append(label);
-   for(const item of matches.slice(0,3)){
+   for(const item of group ? matches : matches.slice(0,3)){
      const link=document.createElement('a');
      link.textContent=item.title;
      link.href='/column/'+item.id+'/';
