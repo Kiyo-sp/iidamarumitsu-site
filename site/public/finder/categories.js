@@ -55,7 +55,7 @@ const sphereGroups=[["car","RIZING 四輪用","四輪 車用 ヘッドライト 
  'スフィアライト',title,'/products/sphere-light/#'+key,
  'SPHERE LIGHT '+alias+' '+sphereItems.filter(([g])=>g===key).map(([,c,j,n])=>c+' '+j+' '+n).join(' ')
 ]);
-const groups=[["照明","LEDバルブ・テール・室内灯",[...sphereGroups,["スフィアライト","バックランプ","/search/?light=back#q3=back","後退灯 LED SPHERELIGHT バックライト"],["スフィアライト","室内灯","/search/?light=room#q3=room","ルームランプ LED SPHERELIGHT ルームライト"]]],["ブレーキ","パッド・ローター・シュー",[["DIXCEL","パッド EC","/products/#EC","ブレーキパッド EC ディクセル"],["DIXCEL","パッド KP","/products/#KP","ブレーキパッド KP ディクセル"],["DIXCEL","ローター KD","/products/#KD","ディスクローター ブレーキローター KD ディクセル"],["DIXCEL","セット KS","/products/#KS","パッド ローター ブレーキパッド セット KS ディクセル"],["MKカシヤマ","ブレーキシュー","","ライニング ブレーキライニング MK樫山 エムケーカシヤマ"]]],["足回り","車高調・サスペンション",[["RG","車高調","","ストリートライド STREET RIDE レーシングギア RACING GEAR"],["RG","HS 車高調","","HS DAMPER ダンパー レーシングギア RACING GEAR"],["RG","アップサス","","アップスプリング レーシングギア RACING GEAR"],["RG","ダウンサス","/products/rg/","SD003A SD008A SD008B SD009A SD011A SD012A SD013A SD014A SD015A SD016A SD017A SD018A SD019A SD020A SD021A SD024A SD027A SD030A SD031A SD032A SD033A SD035A SD036A SD037A SD038A SD047A SF011B SF026A SF028A SF029A SF030A SF032A SF033A SF036A SH010A SH014A SH018A SH031A SH034A SH035A SH036A SH038A SH042A SH043A SH044A SH050A SH056A SH058A SH059A SH060A SH061A SH062A SH065A SH066A SH067A SH070A SH071A SH075A SH077A SH078A SH079A SH080A SH081A SH121A SL101A SL102A SL104A SM013A SM018A SM019A SN020A SN020C SN022A SN025A SN028A SN029A SN030A SN031A SN032A SN034A SN035A SN037A SN038A SN041A SN043A SN044A SN045A SN048A SN125A SN127A SN132A SS008A SS011A SS016A SS017A SS019A SS019B SS020A SS021A SS023A SS025A SS026A SS027A SS028A SS029A SS030A SS031A SS035A SS036A SS037A SS038A SS039A SS040A SS041A SS043A SS044A SS047A SS048A ST034A ST035A ST035B ST042A ST045B ST045C ST046A ST049A ST050A ST052A ST054A ST055A ST061A ST062A ST066A ST067A ST069A ST070A ST071A ST076A ST077A ST079A ST082A ST083A ST085A ST086A ST098A ST100A ST101A ST105A ST109B ST109C ST115A ST124A ST127A ST127B ST130A ST134A ST138A ST139A ST141A ST142A ST143A ST144A ST147A ST149A ST151A ST152A ST153A ST155A ST156A ST157A ST158A ST159A ST165A ST168A ST170A ST171A ST172A ST176A ST181A ST185A SZ012A SZ019A SZ021A SZ022A SZ023A SZ024A SZ025A ダウンスプリング レーシングギア RACING GEAR"],["RG","リフトアップキット","","リフトアップ キット レーシングギア RACING GEAR"],["RG","調整式ラテラルロッド","","ラテラル ロッド レーシングギア RACING GEAR"]]],["駆動・操舵","ドライブシャフト・ラック・タイロッド",[["TOKICO","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ トキコ"],["ミヤコ","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ"],["大野ゴム","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ"],["日立","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ"],["大野ゴム","ステアリングラックブーツ","","ラックエンドブーツ ラックブーツ"],["操舵部品","タイロッドエンドブーツ","","タイロットエンドブーツ タイロッド エンドブーツ ダストブーツ"]]],["フィルター","オイル・吸気・エアコン",[["MICRO","オイルフィルター","/products/micro/","オイルエレメント マイクロ"],["MICRO","T501","/products/t501/","マイクロ"],["HAMP","オイルフィルター","","オイルエレメント ハンプ"],["SR","エアコンフィルター","/products/sr/","辰巳屋興業 エアコン 車内用 クリーンフィルター SR1801 SR1802 SR1811 SR1812 SR1825 SR3833 SR7836 SR8827 SR8856 SR8858 SR8869 SR9814 SR9828 SRH809 SRH810 SRH835 SRH846 SRH875 SRS822 SRS826 SRS839 SRS848 SRS855 SRS862 SRS867"],["MICRO","エアコンフィルター","","クリーンフィルター 花粉 クリーンエアフィルター マイクロ"],["吸気用","エンジン用エアフィルター","","エアクリーナー エアエレメント エアクリーナーエレメント エアーフィルター 吸気フィルター"]]],["空調","ブロア・エバポレーター",[["NAP","ブロアモーター","","ブロワモーター ブロアファン ナップ"],["INK","エバポレーター","",""],["INK","エキスパンションバルブ","","エキパン"]]],["消耗品","ベルト・ワイパー",[["スズキ純正","ベルト","",""],["SHIFT","ワイパー替えゴム","/products/shift/","ワイパーゴム 替ゴム シフト GV-350 GV-400 GV-430 GV-450 GV-480 GV-500 GV-530 GV-550J GV-600J GV-650J"]]],["バッテリー","始動用・補機用",[["自動車用","バッテリー","","バッテリ 蓄電池 始動用 補機用 アイドリングストップ ISS AGM EFB"]]],["窓まわり","ガラスラン・レギュレーター",[["窓枠","ガラスラン","","窓ゴム ガラス ランチャンネル ガラスランチャンネル 窓が戻る パワーウィンドウ パワーウインドウ パワーウィンドー"],["ドア内部","ウィンドーレギュレーター","","レギュレータ ウインドウレギュレーター ウィンドウレギュレーター ウインドーレギュレーター 窓が動かない パワーウィンドウ パワーウインドウ パワーウィンドー"]]]];
+const groups=[["照明","LEDバルブ・テール・室内灯",[...sphereGroups,["スフィアライト","バックランプ","/search/?light=back#q3=back","後退灯 LED SPHERELIGHT バックライト"],["スフィアライト","室内灯","/search/?light=room#q3=room","ルームランプ LED SPHERELIGHT ルームライト"]]],["ブレーキ","パッド・ローター・シュー",[["DIXCEL","パッド EC","/products/#EC","ブレーキパッド EC ディクセル"],["DIXCEL","パッド KP","/products/#KP","ブレーキパッド KP ディクセル"],["DIXCEL","ローター KD","/products/#KD","ディスクローター ブレーキローター KD ディクセル"],["DIXCEL","セット KS","/products/#KS","パッド ローター ブレーキパッド セット KS ディクセル"],["MKカシヤマ","ブレーキシュー","","ライニング ブレーキライニング MK樫山 エムケーカシヤマ"]]],["足回り","車高調・サスペンション",[["RG","車高調","","ストリートライド STREET RIDE レーシングギア RACING GEAR"],["RG","HS 車高調","","HS DAMPER ダンパー レーシングギア RACING GEAR"],["RG","アップサス","","アップスプリング レーシングギア RACING GEAR"],["RG","ダウンサス","/products/rg/","SD003A SD008A SD008B SD009A SD011A SD012A SD013A SD014A SD015A SD016A SD017A SD018A SD019A SD020A SD021A SD024A SD027A SD030A SD031A SD032A SD033A SD035A SD036A SD037A SD038A SD047A SF011B SF026A SF028A SF029A SF030A SF032A SF033A SF036A SH010A SH014A SH018A SH031A SH034A SH035A SH036A SH038A SH042A SH043A SH044A SH050A SH056A SH058A SH059A SH060A SH061A SH062A SH065A SH066A SH067A SH070A SH071A SH075A SH077A SH078A SH079A SH080A SH081A SH121A SL101A SL102A SL104A SM013A SM018A SM019A SN020A SN020C SN022A SN025A SN028A SN029A SN030A SN031A SN032A SN034A SN035A SN037A SN038A SN041A SN043A SN044A SN045A SN048A SN125A SN127A SN132A SS008A SS011A SS016A SS017A SS019A SS019B SS020A SS021A SS023A SS025A SS026A SS027A SS028A SS029A SS030A SS031A SS035A SS036A SS037A SS038A SS039A SS040A SS041A SS043A SS044A SS047A SS048A ST034A ST035A ST035B ST042A ST045B ST045C ST046A ST049A ST050A ST052A ST054A ST055A ST061A ST062A ST066A ST067A ST069A ST070A ST071A ST076A ST077A ST079A ST082A ST083A ST085A ST086A ST098A ST100A ST101A ST105A ST109B ST109C ST115A ST124A ST127A ST127B ST130A ST134A ST138A ST139A ST141A ST142A ST143A ST144A ST147A ST149A ST151A ST152A ST153A ST155A ST156A ST157A ST158A ST159A ST165A ST168A ST170A ST171A ST172A ST176A ST181A ST185A SZ012A SZ019A SZ021A SZ022A SZ023A SZ024A SZ025A ダウンスプリング レーシングギア RACING GEAR"],["RG","リフトアップキット","","リフトアップ キット レーシングギア RACING GEAR"],["RG","調整式ラテラルロッド","","ラテラル ロッド レーシングギア RACING GEAR"]]],["駆動・操舵","ドライブシャフト・ラック・タイロッド",[["TOKICO","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ トキコ"],["ミヤコ","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ"],["大野ゴム","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ"],["日立","ドライブシャフトブーツ","","ドラシャブーツ ドライブシャフト ブーツ"],["大野ゴム","ステアリングラックブーツ","","ラックエンドブーツ ラックブーツ"],["操舵部品","タイロッドエンドブーツ","","タイロットエンドブーツ タイロッド エンドブーツ ダストブーツ"]]],["フィルター","オイル・吸気・エアコン",[["MICRO","オイルフィルター","/products/micro/","オイルエレメント マイクロ"],["MICRO","T501","/products/t501/","マイクロ"],["HAMP","オイルフィルター","","オイルエレメント ハンプ H1540-RTA-003"],["SR","エアコンフィルター","/products/sr/","辰巳屋興業 エアコン 車内用 クリーンフィルター SR1801 SR1802 SR1811 SR1812 SR1825 SR3833 SR7836 SR8827 SR8856 SR8858 SR8869 SR9814 SR9828 SRH809 SRH810 SRH835 SRH846 SRH875 SRS822 SRS826 SRS839 SRS848 SRS855 SRS862 SRS867"],["MICRO","エアコンフィルター","","クリーンフィルター 花粉 クリーンエアフィルター マイクロ"],["吸気用","エンジン用エアフィルター","","エアクリーナー エアエレメント エアクリーナーエレメント エアーフィルター 吸気フィルター"]]],["空調","ブロア・エバポレーター",[["NAP","ブロアモーター","","ブロワモーター ブロアファン ナップ"],["INK","エバポレーター","",""],["INK","エキスパンションバルブ","","エキパン"]]],["消耗品","ベルト・ワイパー",[["スズキ純正","ベルト","",""],["SHIFT","ワイパー替えゴム","/products/shift/","ワイパーゴム 替ゴム シフト GV-350 GV-400 GV-430 GV-450 GV-480 GV-500 GV-530 GV-550J GV-600J GV-650J"]]],["バッテリー","始動用・補機用",[["自動車用","バッテリー","","バッテリ 蓄電池 始動用 補機用 アイドリングストップ ISS AGM EFB"]]],["窓まわり","ガラスラン・レギュレーター",[["窓枠","ガラスラン","","窓ゴム ガラス ランチャンネル ガラスランチャンネル 窓が戻る パワーウィンドウ パワーウインドウ パワーウィンドー"],["ドア内部","ウィンドーレギュレーター","","レギュレータ ウインドウレギュレーター ウィンドウレギュレーター ウインドーレギュレーター 窓が動かない パワーウィンドウ パワーウインドウ パワーウィンドー"]]]];
 function normal(s){return s.normalize('NFKC').toUpperCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).replace(/パット/g,'パッド').replace(/フィルタ(?!ー)/g,'フィルター').replace(/[\s‐‑−ー–—・\-]/g,'')}
 function inquiryLink(a,part,light){
  a.onclick=()=>{
@@ -140,6 +140,38 @@ function readingPanel(box){
    panel.hidden=false;
  };
 }
+// 外箱の実写例。車両別の適合結果・在庫には加えない。
+function hampExample(rows){
+ const section=document.createElement('section')
+ section.className='hampExample'
+ section.setAttribute('aria-label','HAMP オイルフィルターの外箱写真')
+ section.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;align-items:center;background:#fff;padding:14px;border-radius:10px;margin:8px 0 12px;text-align:left;color:#13344b'
+ section.innerHTML='<div style="position:relative;overflow:hidden;aspect-ratio:1.32;border-radius:8px;background:#edf3f4"><img loading="lazy" width="1536" height="2048" style="display:block;width:100%;height:100%;object-fit:cover"></div><div><div style="font-size:14px;color:#046456;font-weight:700">HAMP　オイルフィルターの外箱</div><strong style="display:block;font:700 22px/1.5 system-ui;letter-spacing:.02em">H1540-RTA-003</strong><div style="margin:8px 0 6px;font-size:14px">写真と見積もりの希望数量</div><div role="group" aria-label="希望数量" style="display:flex;gap:6px"></div><p style="font:14px/1.65 system-ui;margin:10px 0">外箱の「QTY 1」は1箱に1個入りの意味です。車両への適合と在庫はお問い合わせください。</p><a href="/contact/" style="display:block;text-align:center;background:#075e55;color:white;border:0;border-radius:7px;padding:12px 4px;font-weight:700"></a></div>'
+ const photo=section.querySelector('img'),options=section.querySelector('[role="group"]'),link=section.querySelector('a')
+ function choose(n){
+  for(const btn of options.children){
+   const selected=btn.value===String(n)
+   btn.setAttribute('aria-pressed',String(selected))
+   btn.style.cssText='width:100%;min-width:0;min-height:44px;padding:6px 0;margin:0;border-radius:7px;cursor:pointer;font:700 16px system-ui;box-shadow:none;'+(selected?'background:#e1f3ed;color:#00554b;border:2px solid #087268':'background:white;color:#18384c;border:1px solid #aebfc9')
+  }
+  photo.style.opacity='0'
+  photo.onload=photo.onerror=()=>photo.style.opacity='1'
+  photo.alt='HAMP H1540-RTA-003 の外箱 '+n+'個'+(n===5?'（奥3箱・手前2箱）':n===10?'（5箱ずつ2列）':'')
+  photo.style.objectPosition=({1:'46% 35%',5:'52% 62%',10:'50% 83%'})[n]
+  photo.style.transform=n===1?'scale(1.36)':'none'
+  photo.style.transformOrigin='39% 50%'
+  photo.src='/finder/hamp/H1540-RTA-003'+(n===1?'':'-'+n)+'.webp'
+  link.textContent=n+'個の適合・見積もりを相談する →'
+  inquiryLink(link,'HAMP H1540-RTA-003 オイルフィルター（'+n+'個）',false)
+ }
+ for(const n of [1,5,10]){
+  const btn=document.createElement('button')
+  btn.type='button';btn.value=String(n);btn.textContent=n+'個'
+  btn.onclick=()=>{if(btn.getAttribute('aria-pressed')!=='true')choose(n)}
+  options.append(btn)
+ }
+ rows.append(section);choose(1)
+}
 function mount(){
  const nav=document.querySelector('.pick64')||document.querySelector('main');
  if(!nav||document.querySelector('.partCats'))return;
@@ -180,6 +212,7 @@ function mount(){
  a.innerHTML='<b>'+brand+'</b><span>'+title+'</span><em>'+(url&&!url.includes('?light=')?'見る':'相談')+' →</em>';
  if(!url||url.includes("?light="))inquiryLink(a,brand+" "+title,!!url);
  appendGuide(rows,a,brand,title,input,show);
+ if(brand==='HAMP'&&title==='オイルフィルター')hampExample(rows);
  }
  });
  if(q&&!rows.children.length){const a=document.createElement('a');a.href='/contact/';a.textContent='「'+input.value.trim().slice(0,60)+'」を相談する →';inquiryLink(a,input.value.trim().slice(0,100),false);rows.append(a)}
@@ -187,7 +220,7 @@ function mount(){
  input.oninput=()=>{active=-1;show()};input.onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};show();
  if(location.pathname==='/search/'){
    function openPart(){
-     const part=new Map([['#shaft-boot','ドライブシャフトブーツ'],['#window-parts','窓まわり'],['#tie-rod-boot','タイロッドエンドブーツ']]).get(location.hash);
+     const part=new Map([['#hamp','HAMP'],['#shaft-boot','ドライブシャフトブーツ'],['#window-parts','窓まわり'],['#tie-rod-boot','タイロッドエンドブーツ']]).get(location.hash);
      if(!part)return;
      const panel=box.closest('details');
      if(panel)panel.open=true;
