@@ -24,6 +24,14 @@
    buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
    hits.replaceChildren();shown=0;more.hidden=true;byId('numEmpty').hidden=true;
    const status=byId('numStatus');
+   const ink=q.replace(/^INK/,'');
+   if(!selected&&['TYP018','SZP003','DHP021','SZP0122'].includes(ink)){
+     found=[];status.textContent='INK エキスパンションバルブ ／ 適合照会のみ';
+     const link=document.createElement('a');link.href='/contact/';
+     link.textContent=(ink==='SZP0122'?'SZP012-2':ink)+' の適合と付属品を問い合わせる →';
+     link.onclick=()=>{try{sessionStorage.setItem('marumitsu-inquiry',JSON.stringify({time:Date.now(),values:{part:'INK '+(ink==='SZP0122'?'SZP012-2':ink)+' エキスパンションバルブ',message:'車両への適合と付属品を確認したいです。'}}))}catch{}};
+     hits.append(link);return
+   }
    if(!q&&!selected){status.textContent='掲載中の'+items.length+'品番から検索できます。';return}
    found=items.filter(x=>(!selected||x.brand===buttons[selected].textContent)&&(x.key.includes(q)||x.jan===q));
    const rank=x=>x.key===q||x.jan===q?0:x.key.startsWith(q)?1:2;
